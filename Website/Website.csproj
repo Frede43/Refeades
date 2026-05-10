@@ -1,0 +1,1731 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4C425F76-C417-46FF-AC58-D366ED3609C9}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Website</RootNamespace>
+    <AssemblyName>Website</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44333</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\lib\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json.Bson, Version=1.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.Bson.1.0.2\lib\net45\Newtonsoft.Json.Bson.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.6.0.0\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Http, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.3.0\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.3.0\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ScriptManager.MSAjax">
+      <HintPath>..\packages\Microsoft.AspNet.ScriptManager.MSAjax.5.0.0\lib\net45\Microsoft.ScriptManager.MSAjax.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ScriptManager.WebForms">
+      <HintPath>..\packages\Microsoft.AspNet.ScriptManager.WebForms.5.0.0\lib\net45\Microsoft.ScriptManager.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Web.Optimization.WebForms">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.WebForms.1.1.3\lib\net45\Microsoft.AspNet.Web.Optimization.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.FriendlyUrls">
+      <HintPath>..\packages\Microsoft.AspNet.FriendlyUrls.Core.1.0.2\lib\net45\Microsoft.AspNet.FriendlyUrls.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="400.aspx" />
+    <Content Include="403.aspx" />
+    <Content Include="404.aspx" />
+    <Content Include="404.html" />
+    <Content Include="500.aspx" />
+    <Content Include="503.aspx" />
+    <Content Include="About.aspx" />
+    <Content Include="about.html" />
+    <Content Include="appoinment.html" />
+    <Content Include="assets\img\no-image-placeholder.svg" />
+    <Content Include="Contact.aspx" />
+    <Content Include="contact.html" />
+    <Content Include="contactus.aspx" />
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\Site.css" />
+    <Content Include="css\bootstrap.min.css" />
+    <Content Include="css\style.css" />
+    <Content Include="Default.aspx" />
+    <Content Include="detailprojet.aspx" />
+    <Content Include="details.aspx" />
+    <Content Include="equipe.aspx" />
+    <Content Include="faqs.aspx" />
+    <Content Include="favicon.ico" />
+    <Content Include="feature.html" />
+    <Content Include="files\.gitignore" />
+    <Content Include="files\blog\APM8.jpg" />
+    <Content Include="files\cleanup_all.aspx" />
+    <Content Include="files\cleanup_logos.aspx" />
+    <Content Include="files\dashboard.aspx" />
+    <Content Include="files\domaine.aspx" />
+    <Content Include="files\domain\community.png" />
+    <Content Include="files\domain\EducationSecurity.png" />
+    <Content Include="files\domain\environment-protection.png" />
+    <Content Include="files\domain\female-gender.png" />
+    <Content Include="files\domain\food-security.png" />
+    <Content Include="files\domain\HumanRight.png" />
+    <Content Include="files\domain\influencer.png" />
+    <Content Include="files\domain\logo_0.png" />
+    <Content Include="files\domain\wash-hand.png" />
+    <Content Include="files\faq.aspx" />
+    <Content Include="files\galerie_photo.aspx" />
+    <Content Include="files\galrie\APM4.jpg" />
+    <Content Include="files\galrie\APM5.jpg" />
+    <Content Include="files\historique.aspx" />
+    <Content Include="files\listcomment.aspx" />
+    <Content Include="files\listdomaine.aspx" />
+    <Content Include="files\listfaq.aspx" />
+    <Content Include="files\listgalerie.aspx" />
+    <Content Include="files\listhistorique.aspx" />
+    <Content Include="files\listmenu.aspx" />
+    <Content Include="files\listmission.aspx" />
+    <Content Include="files\listnews.aspx" />
+    <Content Include="files\listpartenaire.aspx" />
+    <Content Include="files\listpersonnel.aspx" />
+    <Content Include="files\listprojet.aspx" />
+    <Content Include="files\listprojetactivite.aspx" />
+    <Content Include="files\listrapport.aspx" />
+    <Content Include="files\listrole.aspx" />
+    <Content Include="files\listtags.aspx" />
+    <Content Include="files\listtypeactivite.aspx" />
+    <Content Include="files\logo\emptyuser.png" />
+    <Content Include="files\logo\logoAPM.png" />
+    <Content Include="files\menu.aspx" />
+    <Content Include="files\missions.aspx" />
+    <Content Include="files\news.aspx" />
+    <Content Include="files\oups.aspx" />
+    <Content Include="files\paramettresgeneraux.aspx" />
+    <Content Include="files\partenaires.aspx" />
+    <Content Include="files\patner\WeWater-Logo-4c-inv.png" />
+    <Content Include="files\patner\wewaterlogo.jpg" />
+    <Content Include="files\permission.aspx" />
+    <Content Include="files\perso-admin.aspx" />
+    <Content Include="files\personnel.aspx" />
+    <Content Include="files\product.html" />
+    <Content Include="files\profile.aspx" />
+    <Content Include="files\projet.aspx" />
+    <Content Include="files\projetactivite.aspx" />
+    <Content Include="files\proje\20170922_103646.jpg" />
+    <Content Include="files\proje\APM1.jpg" />
+    <Content Include="files\proje\APM6.jpg" />
+    <Content Include="files\proje\APM8.jpg" />
+    <Content Include="files\proje\APM9.jpg" />
+    <Content Include="files\proje\installation-de-poubelle.jpg" />
+    <Content Include="files\rapport.aspx" />
+    <Content Include="files\report\APM4.jpg" />
+    <Content Include="files\role.aspx" />
+    <Content Include="files\site\APM1.jpg" />
+    <Content Include="files\site\APM2.jpg" />
+    <Content Include="files\site\APM4.jpg" />
+    <Content Include="files\site\APM5.jpg" />
+    <Content Include="files\src\fonts\dropways\dropways.css" />
+    <Content Include="files\src\fonts\dropways\dropways.svg" />
+    <Content Include="files\src\fonts\font-awesome\css\font-awesome.css" />
+    <Content Include="files\src\fonts\font-awesome\css\font-awesome.min.css" />
+    <Content Include="files\src\fonts\font-awesome\fonts\fontawesome-webfont.svg" />
+    <Content Include="files\src\fonts\foundation-icons\foundation-icons.css" />
+    <Content Include="files\src\fonts\foundation-icons\foundation-icons.svg" />
+    <Content Include="files\src\fonts\ionicons-master\css\ionicons.css" />
+    <Content Include="files\src\fonts\ionicons-master\css\ionicons.min.css" />
+    <Content Include="files\src\fonts\ionicons-master\fonts\ionicons.svg" />
+    <Content Include="files\src\fonts\themify-icons\fonts\themify.svg" />
+    <Content Include="files\src\fonts\themify-icons\themify-icons.css" />
+    <Content Include="files\src\images\apple-touch-icon.png" />
+    <Content Include="files\src\images\banner-img.png" />
+    <Content Include="files\src\images\briefcase.svg" />
+    <Content Include="files\src\images\cancel.svg" />
+    <Content Include="files\src\images\caution-sign.png" />
+    <Content Include="files\src\images\chat-img1.jpg" />
+    <Content Include="files\src\images\chat-img2.jpg" />
+    <Content Include="files\src\images\check-mark-green.png" />
+    <Content Include="files\src\images\check-mark.png" />
+    <Content Include="files\src\images\chrome.png" />
+    <Content Include="files\src\images\coming-soon.png" />
+    <Content Include="files\src\images\cross.png" />
+    <Content Include="files\src\images\demo.svg" />
+    <Content Include="files\src\images\deskapp-logo-white.svg" />
+    <Content Include="files\src\images\deskapp-logo.svg" />
+    <Content Include="files\src\images\edge.png" />
+    <Content Include="files\src\images\favicon-16x16.png" />
+    <Content Include="files\src\images\favicon-32x32.png" />
+    <Content Include="files\src\images\firefox.png" />
+    <Content Include="files\src\images\forgot-password.png" />
+    <Content Include="files\src\images\github.svg" />
+    <Content Include="files\src\images\icon-Cash.png" />
+    <Content Include="files\src\images\icon-debit.png" />
+    <Content Include="files\src\images\icon-online-wallet.png" />
+    <Content Include="files\src\images\img.jpg" />
+    <Content Include="files\src\images\img1.jpg" />
+    <Content Include="files\src\images\img2.jpg" />
+    <Content Include="files\src\images\img3.jpg" />
+    <Content Include="files\src\images\img4.jpg" />
+    <Content Include="files\src\images\img5.jpg" />
+    <Content Include="files\src\images\internet-explorer.png" />
+    <Content Include="files\src\images\layout\header-dark.png" />
+    <Content Include="files\src\images\layout\header-white.png" />
+    <Content Include="files\src\images\layout\sidebar-dark.png" />
+    <Content Include="files\src\images\layout\sidebar-white.png" />
+    <Content Include="files\src\images\login-page-img.png" />
+    <Content Include="files\src\images\logo-icon.png" />
+    <Content Include="files\src\images\menu-icon.svg" />
+    <Content Include="files\src\images\modal-img1.jpg" />
+    <Content Include="files\src\images\modal-img2.jpg" />
+    <Content Include="files\src\images\modal-img3.jpg" />
+    <Content Include="files\src\images\new-loader.gif" />
+    <Content Include="files\src\images\opera.png" />
+    <Content Include="files\src\images\page-icon.svg" />
+    <Content Include="files\src\images\person.svg" />
+    <Content Include="files\src\images\photo1.jpg" />
+    <Content Include="files\src\images\photo2.jpg" />
+    <Content Include="files\src\images\photo3.jpg" />
+    <Content Include="files\src\images\photo4.jpg" />
+    <Content Include="files\src\images\photo5.jpg" />
+    <Content Include="files\src\images\photo6.jpg" />
+    <Content Include="files\src\images\photo7.jpg" />
+    <Content Include="files\src\images\photo8.jpg" />
+    <Content Include="files\src\images\photo9.jpg" />
+    <Content Include="files\src\images\plyr.svg" />
+    <Content Include="files\src\images\product-1.jpg" />
+    <Content Include="files\src\images\product-2.jpg" />
+    <Content Include="files\src\images\product-3.jpg" />
+    <Content Include="files\src\images\product-4.jpg" />
+    <Content Include="files\src\images\product-5.jpg" />
+    <Content Include="files\src\images\product-img1.jpg" />
+    <Content Include="files\src\images\product-img2.jpg" />
+    <Content Include="files\src\images\product-img3.jpg" />
+    <Content Include="files\src\images\product-img4.jpg" />
+    <Content Include="files\src\images\profile-photo.jpg" />
+    <Content Include="files\src\images\register-page-img.png" />
+    <Content Include="files\src\images\safari.png" />
+    <Content Include="files\src\images\success.png" />
+    <Content Include="files\src\images\tick.svg" />
+    <Content Include="files\src\images\upload-file-img.jpg" />
+    <Content Include="files\src\images\wave.png" />
+    <Content Include="files\src\plugins\air-datepicker\dist\css\datepicker.css" />
+    <Content Include="files\src\plugins\air-datepicker\dist\css\datepicker.min.css" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\datepicker.js" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\datepicker.min.js" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\i18n\datepicker.cs.js" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\i18n\datepicker.da.js" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\i18n\datepicker.de.js" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\i18n\datepicker.en.js" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\i18n\datepicker.es.js" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\i18n\datepicker.fi.js" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\i18n\datepicker.fr.js" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\i18n\datepicker.hu.js" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\i18n\datepicker.nl.js" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\i18n\datepicker.pl.js" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\i18n\datepicker.pt-BR.js" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\i18n\datepicker.pt.js" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\i18n\datepicker.ro.js" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\i18n\datepicker.sk.js" />
+    <Content Include="files\src\plugins\air-datepicker\dist\js\i18n\datepicker.zh.js" />
+    <Content Include="files\src\plugins\apexcharts\apexcharts.css" />
+    <Content Include="files\src\plugins\apexcharts\apexcharts.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\bootstrap-select.css" />
+    <Content Include="files\src\plugins\bootstrap-select\bootstrap-select.js" />
+    <Content Include="files\src\plugins\bootstrap-select\bootstrap-select.min.css" />
+    <Content Include="files\src\plugins\bootstrap-select\bootstrap-select.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\css\bootstrap-select.css" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\css\bootstrap-select.min.css" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\bootstrap-select.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\bootstrap-select.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-am_ET.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-am_ET.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ar_AR.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ar_AR.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-bg_BG.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-bg_BG.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-cs_CZ.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-cs_CZ.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-da_DK.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-da_DK.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-de_DE.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-de_DE.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-en_US.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-en_US.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-es_CL.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-es_CL.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-es_ES.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-es_ES.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-et_EE.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-et_EE.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-eu.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-eu.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-fa_IR.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-fa_IR.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-fi_FI.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-fi_FI.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-fr_FR.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-fr_FR.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-hr_HR.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-hr_HR.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-hu_HU.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-hu_HU.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-id_ID.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-id_ID.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-it_IT.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-it_IT.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ja_JP.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ja_JP.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-kh_KM.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-kh_KM.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ko_KR.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ko_KR.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-lt_LT.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-lt_LT.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-lv_LV.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-lv_LV.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-nb_NO.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-nb_NO.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-nl_NL.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-nl_NL.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-pl_PL.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-pl_PL.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-pt_BR.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-pt_BR.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-pt_PT.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-pt_PT.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ro_RO.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ro_RO.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ru_RU.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ru_RU.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-sk_SK.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-sk_SK.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-sl_SI.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-sl_SI.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-sv_SE.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-sv_SE.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-tr_TR.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-tr_TR.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ua_UA.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ua_UA.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-vi_VN.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-vi_VN.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-zh_CN.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-zh_CN.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-zh_TW.js" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-zh_TW.min.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\bootstrap-select.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-ar_AR.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-bg_BG.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-cro_CRO.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-cs_CZ.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-da_DK.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-de_DE.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-en_US.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-es_CL.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-es_ES.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-et_EE.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-eu.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-fa_IR.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-fi_FI.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-fr_FR.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-hu_HU.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-id_ID.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-it_IT.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-ja_JP.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-kh_KM.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-ko_KR.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-lt_LT.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-nb_NO.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-nl_NL.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-pl_PL.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-pt_BR.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-pt_PT.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-ro_RO.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-ru_RU.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-sk_SK.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-sl_SI.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-sv_SE.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-tr_TR.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-ua_UA.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-vi_VN.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-zh_CN.js" />
+    <Content Include="files\src\plugins\bootstrap-select\js\i18n\defaults-zh_TW.js" />
+    <Content Include="files\src\plugins\bootstrap-select\test.html" />
+    <Content Include="files\src\plugins\bootstrap-tagsinput\bootstrap-tagsinput.css" />
+    <Content Include="files\src\plugins\bootstrap-tagsinput\bootstrap-tagsinput.js" />
+    <Content Include="files\src\plugins\bootstrap-touchspin\jquery.bootstrap-touchspin.css" />
+    <Content Include="files\src\plugins\bootstrap-touchspin\jquery.bootstrap-touchspin.js" />
+    <Content Include="files\src\plugins\bootstrap-wysihtml5-master\bootstrap-wysihtml5.css" />
+    <Content Include="files\src\plugins\bootstrap-wysihtml5-master\bootstrap-wysihtml5.js" />
+    <Content Include="files\src\plugins\bootstrap\bootstrap.css" />
+    <Content Include="files\src\plugins\bootstrap\bootstrap.js" />
+    <Content Include="files\src\plugins\bootstrap\bootstrap.min.css" />
+    <Content Include="files\src\plugins\bootstrap\bootstrap.min.js" />
+    <Content Include="files\src\plugins\bootstrap\popper.min.js" />
+    <Content Include="files\src\plugins\cropperjs\dist\cropper-init.js" />
+    <Content Include="files\src\plugins\cropperjs\dist\cropper.common.js" />
+    <Content Include="files\src\plugins\cropperjs\dist\cropper.css" />
+    <Content Include="files\src\plugins\cropperjs\dist\cropper.esm.js" />
+    <Content Include="files\src\plugins\cropperjs\dist\cropper.js" />
+    <Content Include="files\src\plugins\cropperjs\dist\cropper.min.css" />
+    <Content Include="files\src\plugins\cropperjs\dist\cropper.min.js" />
+    <Content Include="files\src\plugins\datatables\css\dataTables.bootstrap4.min.css" />
+    <Content Include="files\src\plugins\datatables\css\jquery.dataTables.min.css" />
+    <Content Include="files\src\plugins\datatables\css\responsive.bootstrap4.min.css" />
+    <Content Include="files\src\plugins\datatables\css\responsive.dataTables.min.css" />
+    <Content Include="files\src\plugins\datatables\images\sort_asc.png" />
+    <Content Include="files\src\plugins\datatables\images\sort_asc_disabled.png" />
+    <Content Include="files\src\plugins\datatables\images\sort_both.png" />
+    <Content Include="files\src\plugins\datatables\images\sort_desc.png" />
+    <Content Include="files\src\plugins\datatables\images\sort_desc_disabled.png" />
+    <Content Include="files\src\plugins\datatables\js\buttons.bootstrap4.min.js" />
+    <Content Include="files\src\plugins\datatables\js\buttons.flash.min.js" />
+    <Content Include="files\src\plugins\datatables\js\buttons.html5.min.js" />
+    <Content Include="files\src\plugins\datatables\js\buttons.print.min.js" />
+    <Content Include="files\src\plugins\datatables\js\dataTables.bootstrap4.min.js" />
+    <Content Include="files\src\plugins\datatables\js\dataTables.buttons.min.js" />
+    <Content Include="files\src\plugins\datatables\js\dataTables.responsive.min.js" />
+    <Content Include="files\src\plugins\datatables\js\jquery.dataTables.min.js" />
+    <Content Include="files\src\plugins\datatables\js\jszip.min.js" />
+    <Content Include="files\src\plugins\datatables\js\pdfmake.min.js" />
+    <Content Include="files\src\plugins\datatables\js\responsive.bootstrap4.min.js" />
+    <Content Include="files\src\plugins\datatables\js\vfs_fonts.js" />
+    <Content Include="files\src\plugins\dropzone\src\dropzone.css" />
+    <Content Include="files\src\plugins\dropzone\src\dropzone.js" />
+    <Content Include="files\src\plugins\fancybox\dist\jquery.fancybox.css" />
+    <Content Include="files\src\plugins\fancybox\dist\jquery.fancybox.js" />
+    <Content Include="files\src\plugins\fancybox\dist\jquery.fancybox.min.css" />
+    <Content Include="files\src\plugins\fancybox\dist\jquery.fancybox.min.js" />
+    <Content Include="files\src\plugins\fullcalendar\fullcalendar.css" />
+    <Content Include="files\src\plugins\fullcalendar\fullcalendar.min.js" />
+    <Content Include="files\src\plugins\highcharts-6.0.7\code\highcharts-3d.js" />
+    <Content Include="files\src\plugins\highcharts-6.0.7\code\highcharts-3d.src.js" />
+    <Content Include="files\src\plugins\highcharts-6.0.7\code\highcharts-more.js" />
+    <Content Include="files\src\plugins\highcharts-6.0.7\code\highcharts-more.src.js" />
+    <Content Include="files\src\plugins\highcharts-6.0.7\code\highcharts.js" />
+    <Content Include="files\src\plugins\highcharts-6.0.7\code\highcharts.src.js" />
+    <Content Include="files\src\plugins\highlight.js\src\highlight.js" />
+    <Content Include="files\src\plugins\highlight.js\src\highlight.pack.js" />
+    <Content Include="files\src\plugins\highlight.js\src\styles\solarized-dark.css" />
+    <Content Include="files\src\plugins\ion-rangeslider\css\ion.rangeSlider.css" />
+    <Content Include="files\src\plugins\ion-rangeslider\js\ion.rangeSlider.min.js" />
+    <Content Include="files\src\plugins\jquery-asColorPicker\dist\css\asColorPicker.css" />
+    <Content Include="files\src\plugins\jquery-asColorPicker\dist\images\alpha.png" />
+    <Content Include="files\src\plugins\jquery-asColorPicker\dist\images\hue.png" />
+    <Content Include="files\src\plugins\jquery-asColorPicker\dist\images\saturation.png" />
+    <Content Include="files\src\plugins\jquery-asColorPicker\dist\images\transparent.png" />
+    <Content Include="files\src\plugins\jquery-asColorPicker\jquery-asColorPicker.js" />
+    <Content Include="files\src\plugins\jquery-asColor\dist\jquery-asColor.js" />
+    <Content Include="files\src\plugins\jquery-asGradient\dist\jquery-asGradient.js" />
+    <Content Include="files\src\plugins\jQuery-Knob-master\jquery.knob.min.js" />
+    <Content Include="files\src\plugins\jquery-steps\jquery.steps.css" />
+    <Content Include="files\src\plugins\jquery-steps\jquery.steps.js" />
+    <Content Include="files\src\plugins\jvectormap\jquery-jvectormap-2.0.3.css" />
+    <Content Include="files\src\plugins\jvectormap\jquery-jvectormap-2.0.3.min.js" />
+    <Content Include="files\src\plugins\jvectormap\jquery-jvectormap-world-mill-en.js" />
+    <Content Include="files\src\plugins\jvectormap\jquery-jvectormap.css" />
+    <Content Include="files\src\plugins\jvectormap\jquery-jvectormap.js" />
+    <Content Include="files\src\plugins\malihu-custom-scrollbar-plugin-master\jquery.mCustomScrollbar.concat.min.js" />
+    <Content Include="files\src\plugins\malihu-custom-scrollbar-plugin-master\jquery.mCustomScrollbar.css" />
+    <Content Include="files\src\plugins\malihu-custom-scrollbar-plugin-master\jquery.mCustomScrollbar.js" />
+    <Content Include="files\src\plugins\malihu-custom-scrollbar-plugin-master\jquery.mCustomScrollbar.min.css" />
+    <Content Include="files\src\plugins\malihu-custom-scrollbar-plugin-master\jquery.mousewheel.min.js" />
+    <Content Include="files\src\plugins\plyr\dist\plyr.css" />
+    <Content Include="files\src\plugins\plyr\dist\plyr.js" />
+    <Content Include="files\src\plugins\plyr\dist\plyr.svg" />
+    <Content Include="files\src\plugins\select2\dist\css\select2.css" />
+    <Content Include="files\src\plugins\select2\dist\css\select2.min.css" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\af.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\ar.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\az.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\bg.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\bs.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\ca.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\cs.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\da.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\de.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\dsb.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\el.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\en.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\es.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\et.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\eu.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\fa.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\fi.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\fr.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\gl.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\he.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\hi.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\hr.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\hsb.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\hu.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\hy.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\id.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\is.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\it.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\ja.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\km.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\ko.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\lt.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\lv.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\mk.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\ms.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\nb.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\nl.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\pl.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\ps.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\pt-BR.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\pt.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\ro.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\ru.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\sk.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\sl.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\sr-Cyrl.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\sr.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\sv.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\th.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\tk.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\tr.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\uk.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\vi.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\zh-CN.js" />
+    <Content Include="files\src\plugins\select2\dist\js\i18n\zh-TW.js" />
+    <Content Include="files\src\plugins\select2\dist\js\select2.full.js" />
+    <Content Include="files\src\plugins\select2\dist\js\select2.full.min.js" />
+    <Content Include="files\src\plugins\select2\dist\js\select2.js" />
+    <Content Include="files\src\plugins\select2\dist\js\select2.min.js" />
+    <Content Include="files\src\plugins\slick\slick.css" />
+    <Content Include="files\src\plugins\slick\slick.min.js" />
+    <Content Include="files\src\plugins\sweetalert2\sweet-alert.init.js" />
+    <Content Include="files\src\plugins\sweetalert2\sweetalert2.all.js" />
+    <Content Include="files\src\plugins\sweetalert2\sweetalert2.css" />
+    <Content Include="files\src\plugins\switchery\switchery.min.css" />
+    <Content Include="files\src\plugins\switchery\switchery.min.js" />
+    <Content Include="files\src\plugins\timedropper\timedropper.css" />
+    <Content Include="files\src\plugins\timedropper\timedropper.js" />
+    <Content Include="files\src\plugins\timedropper\timedropper.min.css" />
+    <Content Include="files\src\plugins\timedropper\timedropper.min.js" />
+    <Content Include="files\src\plugins\wysihtml5-master\dist\wysihtml5-0.3.0.js" />
+    <Content Include="files\src\scripts\clipboard.min.js" />
+    <Content Include="files\src\scripts\jquery.min.js" />
+    <Content Include="files\src\scripts\moment.js" />
+    <Content Include="files\src\scripts\setting.js" />
+    <Content Include="files\src\styles\media.css" />
+    <Content Include="files\src\styles\style.css" />
+    <Content Include="files\src\styles\theme.css" />
+    <Content Include="files\tags.aspx" />
+    <Content Include="files\typeactivite.aspx" />
+    <Content Include="files\vendors\fonts\dropways.css" />
+    <Content Include="files\vendors\fonts\dropways.svg" />
+    <Content Include="files\vendors\fonts\font-awesome\css\font-awesome.css" />
+    <Content Include="files\vendors\fonts\font-awesome\css\font-awesome.min.css" />
+    <Content Include="files\vendors\fonts\fontawesome-webfont.svg" />
+    <Content Include="files\vendors\fonts\foundation-icons.css" />
+    <Content Include="files\vendors\fonts\foundation-icons.svg" />
+    <Content Include="files\vendors\fonts\ionicons-master\css\ionicons.css" />
+    <Content Include="files\vendors\fonts\ionicons-master\css\ionicons.min.css" />
+    <Content Include="files\vendors\fonts\ionicons.svg" />
+    <Content Include="files\vendors\fonts\themify-icons\themify-icons.css" />
+    <Content Include="files\vendors\fonts\themify.svg" />
+    <Content Include="files\vendors\images\apple-touch-icon.png" />
+    <Content Include="files\vendors\images\banner-img.png" />
+    <Content Include="files\vendors\images\blue-logo.png" />
+    <Content Include="files\vendors\images\briefcase.svg" />
+    <Content Include="files\vendors\images\cancel.svg" />
+    <Content Include="files\vendors\images\caution-sign.png" />
+    <Content Include="files\vendors\images\chat-img1.jpg" />
+    <Content Include="files\vendors\images\chat-img2.jpg" />
+    <Content Include="files\vendors\images\check-mark-green.png" />
+    <Content Include="files\vendors\images\check-mark.png" />
+    <Content Include="files\vendors\images\chrome.png" />
+    <Content Include="files\vendors\images\coming-soon.png" />
+    <Content Include="files\vendors\images\cross.png" />
+    <Content Include="files\vendors\images\demo.svg" />
+    <Content Include="files\vendors\images\deskapp-logo-white.svg" />
+    <Content Include="files\vendors\images\deskapp-logo.svg" />
+    <Content Include="files\vendors\images\edge.png" />
+    <Content Include="files\vendors\images\favicon-16x16.png" />
+    <Content Include="files\vendors\images\favicon-32x32.png" />
+    <Content Include="files\vendors\images\firefox.png" />
+    <Content Include="files\vendors\images\forgot-password.png" />
+    <Content Include="files\vendors\images\github.svg" />
+    <Content Include="files\vendors\images\icon-Cash.png" />
+    <Content Include="files\vendors\images\icon-debit.png" />
+    <Content Include="files\vendors\images\icon-online-wallet.png" />
+    <Content Include="files\vendors\images\img.jpg" />
+    <Content Include="files\vendors\images\img1.jpg" />
+    <Content Include="files\vendors\images\img2.jpg" />
+    <Content Include="files\vendors\images\img3.jpg" />
+    <Content Include="files\vendors\images\img4.jpg" />
+    <Content Include="files\vendors\images\img5.jpg" />
+    <Content Include="files\vendors\images\internet-explorer.png" />
+    <Content Include="files\vendors\images\layout\header-dark.png" />
+    <Content Include="files\vendors\images\layout\header-white.png" />
+    <Content Include="files\vendors\images\layout\sidebar-dark.png" />
+    <Content Include="files\vendors\images\layout\sidebar-white.png" />
+    <Content Include="files\vendors\images\login-img.png" />
+    <Content Include="files\vendors\images\login-page-img.png" />
+    <Content Include="files\vendors\images\logo-icon.png" />
+    <Content Include="files\vendors\images\menu-icon.svg" />
+    <Content Include="files\vendors\images\modal-img1.jpg" />
+    <Content Include="files\vendors\images\modal-img2.jpg" />
+    <Content Include="files\vendors\images\modal-img3.jpg" />
+    <Content Include="files\vendors\images\new-loader.gif" />
+    <Content Include="files\vendors\images\opera.png" />
+    <Content Include="files\vendors\images\page-icon.svg" />
+    <Content Include="files\vendors\images\person.svg" />
+    <Content Include="files\vendors\images\photo1.jpg" />
+    <Content Include="files\vendors\images\photo2.jpg" />
+    <Content Include="files\vendors\images\photo3.jpg" />
+    <Content Include="files\vendors\images\photo4.jpg" />
+    <Content Include="files\vendors\images\photo5.jpg" />
+    <Content Include="files\vendors\images\photo6.jpg" />
+    <Content Include="files\vendors\images\photo7.jpg" />
+    <Content Include="files\vendors\images\photo8.jpg" />
+    <Content Include="files\vendors\images\photo9.jpg" />
+    <Content Include="files\vendors\images\plyr.svg" />
+    <Content Include="files\vendors\images\product-1.jpg" />
+    <Content Include="files\vendors\images\product-2.jpg" />
+    <Content Include="files\vendors\images\product-3.jpg" />
+    <Content Include="files\vendors\images\product-4.jpg" />
+    <Content Include="files\vendors\images\product-5.jpg" />
+    <Content Include="files\vendors\images\product-img1.jpg" />
+    <Content Include="files\vendors\images\product-img2.jpg" />
+    <Content Include="files\vendors\images\product-img3.jpg" />
+    <Content Include="files\vendors\images\product-img4.jpg" />
+    <Content Include="files\vendors\images\profile-photo.jpg" />
+    <Content Include="files\vendors\images\register-page-img.png" />
+    <Content Include="files\vendors\images\safari.png" />
+    <Content Include="files\vendors\images\success.png" />
+    <Content Include="files\vendors\images\tick.svg" />
+    <Content Include="files\vendors\images\upload-file-img.jpg" />
+    <Content Include="files\vendors\images\wave.png" />
+    <Content Include="files\vendors\scripts\advanced-components.js" />
+    <Content Include="files\vendors\scripts\apexcharts-setting.js" />
+    <Content Include="files\vendors\scripts\calendar-setting.js" />
+    <Content Include="files\vendors\scripts\colorpicker.js" />
+    <Content Include="files\vendors\scripts\core.js" />
+    <Content Include="files\vendors\scripts\core.min.js" />
+    <Content Include="files\vendors\scripts\dashboard.js" />
+    <Content Include="files\vendors\scripts\dashboard2.js" />
+    <Content Include="files\vendors\scripts\datatable-setting.js" />
+    <Content Include="files\vendors\scripts\highchart-setting.js" />
+    <Content Include="files\vendors\scripts\jvectormap-setting.js" />
+    <Content Include="files\vendors\scripts\knob-chart-setting.js" />
+    <Content Include="files\vendors\scripts\layout-settings.js" />
+    <Content Include="files\vendors\scripts\process.js" />
+    <Content Include="files\vendors\scripts\range-slider-setting.js" />
+    <Content Include="files\vendors\scripts\script.js" />
+    <Content Include="files\vendors\scripts\script.min.js" />
+    <Content Include="files\vendors\scripts\steps-setting.js" />
+    <Content Include="files\vendors\styles\core.css" />
+    <Content Include="files\vendors\styles\core.min.css" />
+    <Content Include="files\vendors\styles\icon-font.css" />
+    <Content Include="files\vendors\styles\icon-font.min.css" />
+    <Content Include="files\vendors\styles\style.css" />
+    <Content Include="files\vendors\styles\style.min.css" />
+    <Content Include="files\viewcomment.aspx" />
+    <Content Include="gallerie.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="home.aspx" />
+    <Content Include="images\emptyuser.png" />
+    <Content Include="img\about.jpg" />
+    <Content Include="img\carousel-1.jpg" />
+    <Content Include="img\carousel-2.jpg" />
+    <Content Include="img\carousel-3.jpg" />
+    <Content Include="img\placeholder.svg" />
+    <Content Include="img\service-1.jpg" />
+    <Content Include="img\service-2.jpg" />
+    <Content Include="img\service-3.jpg" />
+    <Content Include="img\service-4.jpg" />
+    <Content Include="img\service-5.jpg" />
+    <Content Include="img\service-6.jpg" />
+    <Content Include="img\service-7.jpg" />
+    <Content Include="img\service-8.jpg" />
+    <Content Include="img\team-1.jpg" />
+    <Content Include="img\team-2.jpg" />
+    <Content Include="img\team-3.jpg" />
+    <Content Include="img\team-4.jpg" />
+    <Content Include="img\testimonial-1.jpg" />
+    <Content Include="img\testimonial-2.jpg" />
+    <Content Include="img\testimonial-3.jpg" />
+    <Content Include="img\testimonial-4.jpg" />
+    <Content Include="index.html" />
+    <Content Include="js\main.js" />
+    <Content Include="lib\animate\animate.css" />
+    <Content Include="lib\animate\animate.min.css" />
+    <Content Include="lib\counterup\counterup.min.js" />
+    <Content Include="lib\easing\easing.js" />
+    <Content Include="lib\easing\easing.min.js" />
+    <Content Include="lib\lightbox\css\lightbox.min.css" />
+    <Content Include="lib\lightbox\images\close.png" />
+    <Content Include="lib\lightbox\images\loading.gif" />
+    <Content Include="lib\lightbox\images\next.png" />
+    <Content Include="lib\lightbox\images\prev.png" />
+    <Content Include="lib\lightbox\js\lightbox.min.js" />
+    <Content Include="lib\owlcarousel\assets\ajax-loader.gif" />
+    <Content Include="lib\owlcarousel\assets\owl.carousel.css" />
+    <Content Include="lib\owlcarousel\assets\owl.carousel.min.css" />
+    <Content Include="lib\owlcarousel\assets\owl.theme.default.css" />
+    <Content Include="lib\owlcarousel\assets\owl.theme.default.min.css" />
+    <Content Include="lib\owlcarousel\assets\owl.theme.green.css" />
+    <Content Include="lib\owlcarousel\assets\owl.theme.green.min.css" />
+    <Content Include="lib\owlcarousel\assets\owl.video.play.png" />
+    <Content Include="lib\owlcarousel\owl.carousel.js" />
+    <Content Include="lib\owlcarousel\owl.carousel.min.js" />
+    <Content Include="lib\waypoints\waypoints.min.js" />
+    <Content Include="lib\wow\wow.js" />
+    <Content Include="lib\wow\wow.min.js" />
+    <Content Include="LICENSE.txt" />
+    <Content Include="life-insurance-website-template.jpg" />
+    <Content Include="loginconnect.aspx" />
+    <Content Include="Model\SiteModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>SiteModel.edmx</DependentUpon>
+      <LastGenOutput>SiteModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Model\SiteModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>SiteModel.edmx</DependentUpon>
+      <LastGenOutput>SiteModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="news.aspx" />
+    <Content Include="newsupcome.aspx" />
+    <Content Include="projets-clotures.aspx" />
+    <Content Include="projets-encours.aspx" />
+    <Content Include="rapports.aspx" />
+    <Content Include="READ-ME.txt" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <Content Include="img\Thumbs.db" />
+    <Content Include="lib\owlcarousel\LICENSE" />
+    <Content Include="lib\waypoints\links.php" />
+    <Content Include="PageMaster.Master" />
+    <Content Include="files\.github\workflows\npm-publish.yml" />
+    <Content Include="files\CODE_OF_CONDUCT.md" />
+    <Content Include="files\ISSUE_TEMPLATE.md" />
+    <Content Include="files\LICENSE" />
+    <Content Include="files\OfficeMaster.Master" />
+    <Content Include="files\package-lock.json" />
+    <Content Include="files\package.json" />
+    <Content Include="files\PageMaster.Master" />
+    <Content Include="files\README.md" />
+    <Content Include="files\src\fonts\dropways\dropways.eot" />
+    <Content Include="files\src\fonts\dropways\dropways.ttf" />
+    <Content Include="files\src\fonts\dropways\dropways.woff" />
+    <Content Include="files\src\fonts\font-awesome\fonts\fontawesome-webfont.eot" />
+    <Content Include="files\src\fonts\font-awesome\fonts\fontawesome-webfont.ttf" />
+    <Content Include="files\src\fonts\font-awesome\fonts\fontawesome-webfont.woff" />
+    <Content Include="files\src\fonts\font-awesome\fonts\fontawesome-webfont.woff2" />
+    <Content Include="files\src\fonts\font-awesome\fonts\FontAwesome.otf" />
+    <Content Include="files\src\fonts\foundation-icons\foundation-icons.eot" />
+    <Content Include="files\src\fonts\foundation-icons\foundation-icons.ttf" />
+    <Content Include="files\src\fonts\foundation-icons\foundation-icons.woff" />
+    <Content Include="files\src\fonts\ionicons-master\fonts\ionicons.eot" />
+    <Content Include="files\src\fonts\ionicons-master\fonts\ionicons.ttf" />
+    <Content Include="files\src\fonts\ionicons-master\fonts\ionicons.woff" />
+    <Content Include="files\src\fonts\themify-icons\fonts\themify.eot" />
+    <Content Include="files\src\fonts\themify-icons\fonts\themify.ttf" />
+    <Content Include="files\src\fonts\themify-icons\fonts\themify.woff" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\css\bootstrap-select.css.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\bootstrap-select.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\bootstrap-select.min.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-am_ET.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ar_AR.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-bg_BG.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-cs_CZ.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-da_DK.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-de_DE.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-en_US.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-es_CL.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-es_ES.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-et_EE.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-eu.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-fa_IR.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-fi_FI.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-fr_FR.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-hr_HR.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-hu_HU.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-id_ID.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-it_IT.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ja_JP.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-kh_KM.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ko_KR.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-lt_LT.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-lv_LV.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-nb_NO.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-nl_NL.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-pl_PL.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-pt_BR.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-pt_PT.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ro_RO.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ru_RU.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-sk_SK.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-sl_SI.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-sv_SE.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-tr_TR.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-ua_UA.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-vi_VN.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-zh_CN.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\dist\js\i18n\defaults-zh_TW.js.map" />
+    <Content Include="files\src\plugins\bootstrap-select\js\.jshintrc" />
+    <Content Include="files\src\plugins\dropzone\src\basic.scss" />
+    <Content Include="files\src\plugins\dropzone\src\dropzone.scss" />
+    <Content Include="files\src\plugins\highcharts-6.0.7\code\highcharts-3d.js.map" />
+    <Content Include="files\src\plugins\highcharts-6.0.7\code\highcharts-more.js.map" />
+    <Content Include="files\src\plugins\highcharts-6.0.7\code\highcharts.js.map" />
+    <Content Include="files\vendors\fonts\dropways.eot" />
+    <Content Include="files\vendors\fonts\dropways.ttf" />
+    <Content Include="files\vendors\fonts\dropways.woff" />
+    <Content Include="files\vendors\fonts\fontawesome-webfont.eot" />
+    <Content Include="files\vendors\fonts\fontawesome-webfont.ttf" />
+    <Content Include="files\vendors\fonts\fontawesome-webfont.woff" />
+    <Content Include="files\vendors\fonts\fontawesome-webfont.woff2" />
+    <Content Include="files\vendors\fonts\FontAwesome.otf" />
+    <Content Include="files\vendors\fonts\foundation-icons.eot" />
+    <Content Include="files\vendors\fonts\foundation-icons.ttf" />
+    <Content Include="files\vendors\fonts\foundation-icons.woff" />
+    <Content Include="files\vendors\fonts\ionicons.eot" />
+    <Content Include="files\vendors\fonts\ionicons.ttf" />
+    <Content Include="files\vendors\fonts\ionicons.woff" />
+    <Content Include="files\vendors\fonts\themify.eot" />
+    <Content Include="files\vendors\fonts\themify.ttf" />
+    <Content Include="files\vendors\fonts\themify.woff" />
+    <Content Include="welding-website-template.jpg" />
+    <Content Include="images\.gitkeep" />
+    <EntityDeploy Include="Model\SiteModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>SiteModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Model\SiteModel.edmx.diagram">
+      <DependentUpon>SiteModel.edmx</DependentUpon>
+    </Content>
+    <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.0.js" />
+    <Content Include="Scripts\jquery-3.7.0.min.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\WebForms\DetailsView.js" />
+    <Content Include="Scripts\WebForms\Focus.js" />
+    <Content Include="Scripts\WebForms\GridView.js" />
+    <Content Include="Scripts\WebForms\Menu.js" />
+    <Content Include="Scripts\WebForms\MenuStandards.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjax.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxApplicationServices.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxComponentModel.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxCore.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxGlobalization.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxHistory.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxNetwork.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxSerialization.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxTimer.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxWebForms.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxWebServices.js" />
+    <Content Include="Scripts\WebForms\SmartNav.js" />
+    <Content Include="Scripts\WebForms\TreeView.js" />
+    <Content Include="Scripts\WebForms\WebForms.js" />
+    <Content Include="Scripts\WebForms\WebParts.js" />
+    <Content Include="Scripts\WebForms\WebUIValidation.js" />
+    <Content Include="service.html" />
+    <Content Include="Site.Master" />
+    <Content Include="team.html" />
+    <Content Include="testimonial.html" />
+    <Content Include="viewrapport.aspx" />
+    <Content Include="ViewSwitcher.ascx" />
+    <Content Include="Web.config" />
+    <Content Include="Bundle.config" />
+    <Content Include="Site.Mobile.Master" />
+    <Content Include="scss\bootstrap.scss" />
+    <Content Include="scss\bootstrap\scss\bootstrap-grid.scss" />
+    <Content Include="scss\bootstrap\scss\bootstrap-reboot.scss" />
+    <Content Include="scss\bootstrap\scss\bootstrap-utilities.scss" />
+    <Content Include="scss\bootstrap\scss\bootstrap.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_floating-labels.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_form-check.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_form-control.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_form-range.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_form-select.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_form-text.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_input-group.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_labels.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_validation.scss" />
+    <Content Include="scss\bootstrap\scss\helpers\_clearfix.scss" />
+    <Content Include="scss\bootstrap\scss\helpers\_colored-links.scss" />
+    <Content Include="scss\bootstrap\scss\helpers\_position.scss" />
+    <Content Include="scss\bootstrap\scss\helpers\_ratio.scss" />
+    <Content Include="scss\bootstrap\scss\helpers\_stretched-link.scss" />
+    <Content Include="scss\bootstrap\scss\helpers\_text-truncation.scss" />
+    <Content Include="scss\bootstrap\scss\helpers\_visually-hidden.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_alert.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_border-radius.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_box-shadow.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_breakpoints.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_buttons.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_caret.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_clearfix.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_color-scheme.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_container.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_deprecate.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_forms.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_gradients.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_grid.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_image.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_list-group.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_lists.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_pagination.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_reset-text.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_resize.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_table-variants.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_text-truncate.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_transition.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_utilities.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_visually-hidden.scss" />
+    <Content Include="scss\bootstrap\scss\utilities\_api.scss" />
+    <Content Include="scss\bootstrap\scss\vendor\_rfs.scss" />
+    <Content Include="scss\bootstrap\scss\_accordion.scss" />
+    <Content Include="scss\bootstrap\scss\_alert.scss" />
+    <Content Include="scss\bootstrap\scss\_badge.scss" />
+    <Content Include="scss\bootstrap\scss\_breadcrumb.scss" />
+    <Content Include="scss\bootstrap\scss\_button-group.scss" />
+    <Content Include="scss\bootstrap\scss\_buttons.scss" />
+    <Content Include="scss\bootstrap\scss\_card.scss" />
+    <Content Include="scss\bootstrap\scss\_carousel.scss" />
+    <Content Include="scss\bootstrap\scss\_close.scss" />
+    <Content Include="scss\bootstrap\scss\_containers.scss" />
+    <Content Include="scss\bootstrap\scss\_dropdown.scss" />
+    <Content Include="scss\bootstrap\scss\_forms.scss" />
+    <Content Include="scss\bootstrap\scss\_functions.scss" />
+    <Content Include="scss\bootstrap\scss\_grid.scss" />
+    <Content Include="scss\bootstrap\scss\_helpers.scss" />
+    <Content Include="scss\bootstrap\scss\_images.scss" />
+    <Content Include="scss\bootstrap\scss\_list-group.scss" />
+    <Content Include="scss\bootstrap\scss\_mixins.scss" />
+    <Content Include="scss\bootstrap\scss\_modal.scss" />
+    <Content Include="scss\bootstrap\scss\_nav.scss" />
+    <Content Include="scss\bootstrap\scss\_navbar.scss" />
+    <Content Include="scss\bootstrap\scss\_offcanvas.scss" />
+    <Content Include="scss\bootstrap\scss\_pagination.scss" />
+    <Content Include="scss\bootstrap\scss\_popover.scss" />
+    <Content Include="scss\bootstrap\scss\_progress.scss" />
+    <Content Include="scss\bootstrap\scss\_reboot.scss" />
+    <Content Include="scss\bootstrap\scss\_root.scss" />
+    <Content Include="scss\bootstrap\scss\_spinners.scss" />
+    <Content Include="scss\bootstrap\scss\_tables.scss" />
+    <Content Include="scss\bootstrap\scss\_toasts.scss" />
+    <Content Include="scss\bootstrap\scss\_tooltip.scss" />
+    <Content Include="scss\bootstrap\scss\_transitions.scss" />
+    <Content Include="scss\bootstrap\scss\_type.scss" />
+    <Content Include="scss\bootstrap\scss\_utilities.scss" />
+    <Content Include="scss\bootstrap\scss\_variables.scss" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="400.aspx.cs">
+      <DependentUpon>400.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="400.aspx.designer.cs">
+      <DependentUpon>400.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="403.aspx.cs">
+      <DependentUpon>403.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="403.aspx.designer.cs">
+      <DependentUpon>403.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="404.aspx.cs">
+      <DependentUpon>404.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="404.aspx.designer.cs">
+      <DependentUpon>404.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="500.aspx.cs">
+      <DependentUpon>500.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="500.aspx.designer.cs">
+      <DependentUpon>500.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="503.aspx.cs">
+      <DependentUpon>503.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="503.aspx.designer.cs">
+      <DependentUpon>503.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="About.aspx.cs">
+      <DependentUpon>About.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="About.aspx.designer.cs">
+      <DependentUpon>About.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Class\Blog_Class.cs" />
+    <Compile Include="Class\Categorie_Class.cs" />
+    <Compile Include="Class\Chambre_Class.cs" />
+    <Compile Include="Class\Comment_Class.cs" />
+    <Compile Include="Class\CompanySetting_Class.cs" />
+    <Compile Include="Class\general.cs" />
+    <Compile Include="Class\Menu_Class.cs" />
+    <Compile Include="Class\MessageSite_Class.cs" />
+    <Compile Include="Class\Mission_Class.cs" />
+    <Compile Include="Class\ParamettreSite_Class.cs" />
+    <Compile Include="Class\Partenaire_Class.cs" />
+    <Compile Include="Class\Permission_Class.cs" />
+    <Compile Include="Class\Personnel_Class.cs" />
+    <Compile Include="Class\Role_Class.cs" />
+    <Compile Include="Class\ServiceSite_Class.cs" />
+    <Compile Include="Class\TagBlog_Class.cs" />
+    <Compile Include="Class\Tag_Class.cs" />
+    <Compile Include="Contact.aspx.cs">
+      <DependentUpon>Contact.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Contact.aspx.designer.cs">
+      <DependentUpon>Contact.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="contactus.aspx.cs">
+      <DependentUpon>contactus.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="contactus.aspx.designer.cs">
+      <DependentUpon>contactus.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="detailprojet.aspx.cs">
+      <DependentUpon>detailprojet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="detailprojet.aspx.designer.cs">
+      <DependentUpon>detailprojet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="details.aspx.cs">
+      <DependentUpon>details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="details.aspx.designer.cs">
+      <DependentUpon>details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="equipe.aspx.cs">
+      <DependentUpon>equipe.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="equipe.aspx.designer.cs">
+      <DependentUpon>equipe.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="faqs.aspx.cs">
+      <DependentUpon>faqs.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="faqs.aspx.designer.cs">
+      <DependentUpon>faqs.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\cleanup_all.aspx.cs">
+      <DependentUpon>cleanup_all.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\cleanup_all.aspx.designer.cs">
+      <DependentUpon>cleanup_all.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\cleanup_logos.aspx.cs">
+      <DependentUpon>cleanup_logos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\cleanup_logos.aspx.designer.cs">
+      <DependentUpon>cleanup_logos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\dashboard.aspx.cs">
+      <DependentUpon>dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\dashboard.aspx.designer.cs">
+      <DependentUpon>dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\domaine.aspx.cs">
+      <DependentUpon>domaine.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\domaine.aspx.designer.cs">
+      <DependentUpon>domaine.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\faq.aspx.cs">
+      <DependentUpon>faq.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\faq.aspx.designer.cs">
+      <DependentUpon>faq.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\galerie_photo.aspx.cs">
+      <DependentUpon>galerie_photo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\galerie_photo.aspx.designer.cs">
+      <DependentUpon>galerie_photo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\historique.aspx.cs">
+      <DependentUpon>historique.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\historique.aspx.designer.cs">
+      <DependentUpon>historique.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\listcomment.aspx.cs">
+      <DependentUpon>listcomment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\listcomment.aspx.designer.cs">
+      <DependentUpon>listcomment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\listdomaine.aspx.cs">
+      <DependentUpon>listdomaine.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\listdomaine.aspx.designer.cs">
+      <DependentUpon>listdomaine.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\listfaq.aspx.cs">
+      <DependentUpon>listfaq.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\listfaq.aspx.designer.cs">
+      <DependentUpon>listfaq.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\listgalerie.aspx.cs">
+      <DependentUpon>listgalerie.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\listgalerie.aspx.designer.cs">
+      <DependentUpon>listgalerie.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\listhistorique.aspx.cs">
+      <DependentUpon>listhistorique.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\listhistorique.aspx.designer.cs">
+      <DependentUpon>listhistorique.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\listmenu.aspx.cs">
+      <DependentUpon>listmenu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\listmenu.aspx.designer.cs">
+      <DependentUpon>listmenu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\listmission.aspx.cs">
+      <DependentUpon>listmission.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\listmission.aspx.designer.cs">
+      <DependentUpon>listmission.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\listnews.aspx.cs">
+      <DependentUpon>listnews.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\listnews.aspx.designer.cs">
+      <DependentUpon>listnews.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\listpartenaire.aspx.cs">
+      <DependentUpon>listpartenaire.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\listpartenaire.aspx.designer.cs">
+      <DependentUpon>listpartenaire.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\listpersonnel.aspx.cs">
+      <DependentUpon>listpersonnel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\listpersonnel.aspx.designer.cs">
+      <DependentUpon>listpersonnel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\listprojet.aspx.cs">
+      <DependentUpon>listprojet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\listprojet.aspx.designer.cs">
+      <DependentUpon>listprojet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\listprojetactivite.aspx.cs">
+      <DependentUpon>listprojetactivite.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\listprojetactivite.aspx.designer.cs">
+      <DependentUpon>listprojetactivite.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\listrapport.aspx.cs">
+      <DependentUpon>listrapport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\listrapport.aspx.designer.cs">
+      <DependentUpon>listrapport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\listrole.aspx.cs">
+      <DependentUpon>listrole.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\listrole.aspx.designer.cs">
+      <DependentUpon>listrole.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\listtags.aspx.cs">
+      <DependentUpon>listtags.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\listtags.aspx.designer.cs">
+      <DependentUpon>listtags.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\listtypeactivite.aspx.cs">
+      <DependentUpon>listtypeactivite.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\listtypeactivite.aspx.designer.cs">
+      <DependentUpon>listtypeactivite.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\menu.aspx.cs">
+      <DependentUpon>menu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\menu.aspx.designer.cs">
+      <DependentUpon>menu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\missions.aspx.cs">
+      <DependentUpon>missions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\missions.aspx.designer.cs">
+      <DependentUpon>missions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\news.aspx.cs">
+      <DependentUpon>news.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\news.aspx.designer.cs">
+      <DependentUpon>news.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\OfficeMaster.Master.cs">
+      <DependentUpon>OfficeMaster.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\OfficeMaster.Master.designer.cs">
+      <DependentUpon>OfficeMaster.Master</DependentUpon>
+    </Compile>
+    <Compile Include="files\oups.aspx.cs">
+      <DependentUpon>oups.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\oups.aspx.designer.cs">
+      <DependentUpon>oups.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\PageMaster.Master.cs">
+      <DependentUpon>PageMaster.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\PageMaster.Master.designer.cs">
+      <DependentUpon>PageMaster.Master</DependentUpon>
+    </Compile>
+    <Compile Include="files\paramettresgeneraux.aspx.cs">
+      <DependentUpon>paramettresgeneraux.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\paramettresgeneraux.aspx.designer.cs">
+      <DependentUpon>paramettresgeneraux.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\partenaires.aspx.cs">
+      <DependentUpon>partenaires.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\partenaires.aspx.designer.cs">
+      <DependentUpon>partenaires.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\permission.aspx.cs">
+      <DependentUpon>permission.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\permission.aspx.designer.cs">
+      <DependentUpon>permission.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\perso-admin.aspx.cs">
+      <DependentUpon>perso-admin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\perso-admin.aspx.designer.cs">
+      <DependentUpon>perso-admin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\personnel.aspx.cs">
+      <DependentUpon>personnel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\personnel.aspx.designer.cs">
+      <DependentUpon>personnel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\profile.aspx.cs">
+      <DependentUpon>profile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\profile.aspx.designer.cs">
+      <DependentUpon>profile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\projet.aspx.cs">
+      <DependentUpon>projet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\projet.aspx.designer.cs">
+      <DependentUpon>projet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\projetactivite.aspx.cs">
+      <DependentUpon>projetactivite.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\projetactivite.aspx.designer.cs">
+      <DependentUpon>projetactivite.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\rapport.aspx.cs">
+      <DependentUpon>rapport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\rapport.aspx.designer.cs">
+      <DependentUpon>rapport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\role.aspx.cs">
+      <DependentUpon>role.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\role.aspx.designer.cs">
+      <DependentUpon>role.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\tags.aspx.cs">
+      <DependentUpon>tags.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\tags.aspx.designer.cs">
+      <DependentUpon>tags.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\typeactivite.aspx.cs">
+      <DependentUpon>typeactivite.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\typeactivite.aspx.designer.cs">
+      <DependentUpon>typeactivite.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="files\viewcomment.aspx.cs">
+      <DependentUpon>viewcomment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="files\viewcomment.aspx.designer.cs">
+      <DependentUpon>viewcomment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="gallerie.aspx.cs">
+      <DependentUpon>gallerie.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="gallerie.aspx.designer.cs">
+      <DependentUpon>gallerie.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="home.aspx.cs">
+      <DependentUpon>home.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="home.aspx.designer.cs">
+      <DependentUpon>home.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Imp\BlogImp.cs" />
+    <Compile Include="Imp\CategorieImp.cs" />
+    <Compile Include="Imp\ChambreImp.cs" />
+    <Compile Include="Imp\CommentImp.cs" />
+    <Compile Include="Imp\CommonCode.cs" />
+    <Compile Include="Imp\CompanysettingImp.cs" />
+    <Compile Include="Imp\general.cs" />
+    <Compile Include="Imp\IBlog.cs" />
+    <Compile Include="Imp\ICategorie.cs" />
+    <Compile Include="Imp\IChambre.cs" />
+    <Compile Include="Imp\IComment.cs" />
+    <Compile Include="Imp\ICommonCode.cs" />
+    <Compile Include="Imp\ICompanySetting.cs" />
+    <Compile Include="Imp\IMenu.cs" />
+    <Compile Include="Imp\IMessageSite.cs" />
+    <Compile Include="Imp\IMission.cs" />
+    <Compile Include="Imp\IParamettreSite.cs" />
+    <Compile Include="Imp\IPartenaire.cs" />
+    <Compile Include="Imp\IPermission.cs" />
+    <Compile Include="Imp\IPersonnel.cs" />
+    <Compile Include="Imp\IRole.cs" />
+    <Compile Include="Imp\IServiceSite.cs" />
+    <Compile Include="Imp\ITag.cs" />
+    <Compile Include="Imp\ITagBlog.cs" />
+    <Compile Include="Imp\MenuImp.cs" />
+    <Compile Include="Imp\MessageSiteImp.cs" />
+    <Compile Include="Imp\MissionImp.cs" />
+    <Compile Include="Imp\ParamettreSiteImp.cs" />
+    <Compile Include="Imp\PartenaireImp.cs" />
+    <Compile Include="Imp\PermissionImp.cs" />
+    <Compile Include="Imp\PersonnelImp.cs" />
+    <Compile Include="Imp\RoleImp.cs" />
+    <Compile Include="Imp\ServiceSiteImp.cs" />
+    <Compile Include="Imp\TagBlogImp.cs" />
+    <Compile Include="Imp\TagImp.cs" />
+    <Compile Include="loginconnect.aspx.cs">
+      <DependentUpon>loginconnect.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="loginconnect.aspx.designer.cs">
+      <DependentUpon>loginconnect.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Model\BLOG.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\BLOGCOMMENT.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\CATEGORIE.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\CHAMBRE.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\CHAMBREDETAIL.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\COMPANYSETTING.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\DroitAuxMenu.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\message_site.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\MISSIONSITE.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\MNU.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\PARAMETTRESITE.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\PARTENAIRE.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\PERSONNEL.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\role.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\SERVICESITE.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\SiteModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SiteModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\SiteModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\SiteModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SiteModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Model\TAG.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\TAGBLOG.cs">
+      <DependentUpon>SiteModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="news.aspx.cs">
+      <DependentUpon>news.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="news.aspx.designer.cs">
+      <DependentUpon>news.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="newsupcome.aspx.cs">
+      <DependentUpon>newsupcome.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="newsupcome.aspx.designer.cs">
+      <DependentUpon>newsupcome.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PageMaster.Master.cs">
+      <DependentUpon>PageMaster.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PageMaster.Master.designer.cs">
+      <DependentUpon>PageMaster.Master</DependentUpon>
+    </Compile>
+    <Compile Include="projets-clotures.aspx.cs">
+      <DependentUpon>projets-clotures.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="projets-clotures.aspx.designer.cs">
+      <DependentUpon>projets-clotures.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="projets-encours.aspx.cs">
+      <DependentUpon>projets-encours.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="projets-encours.aspx.designer.cs">
+      <DependentUpon>projets-encours.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="rapports.aspx.cs">
+      <DependentUpon>rapports.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="rapports.aspx.designer.cs">
+      <DependentUpon>rapports.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Site.Master.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.Master.designer.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Site.Mobile.Master.cs">
+      <DependentUpon>Site.Mobile.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.Mobile.Master.designer.cs">
+      <DependentUpon>Site.Mobile.Master</DependentUpon>
+    </Compile>
+    <Compile Include="viewrapport.aspx.cs">
+      <DependentUpon>viewrapport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="viewrapport.aspx.designer.cs">
+      <DependentUpon>viewrapport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ViewSwitcher.ascx.cs">
+      <DependentUpon>ViewSwitcher.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ViewSwitcher.ascx.designer.cs">
+      <DependentUpon>ViewSwitcher.ascx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="files\chamb\" />
+    <Folder Include="files\program\" />
+    <Folder Include="files\pub\" />
+    <Folder Include="files\question\" />
+    <Folder Include="files\testmony\" />
+    <Folder Include="files\videos\" />
+    <Folder Include="TestScripts\" />
+    <Folder Include="Tests\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.0.min.map" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>53818</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44333/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets')" />
+</Project>

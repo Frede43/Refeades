@@ -1,0 +1,346 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="OfficeMaster.master.cs" Inherits="Website.files.OfficeMaster" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <!-- Basic Page Info -->
+    <meta charset="utf-8">
+    <title></title>
+    <!-- Site favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="../images/cd31.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/cd31.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../images/cd31.png">
+
+    <!-- Mobile Specific Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" type="text/css" href="vendors/styles/core.css">
+    <link rel="stylesheet" type="text/css" href="vendors/styles/icon-font.min.css">
+    <link rel="stylesheet" type="text/css" href="src/plugins/datatables/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css" href="src/plugins/datatables/css/responsive.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css" href="vendors/styles/style.css">
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-119386393-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'UA-119386393-1');
+    </script>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <div class="menu-icon dw dw-menu"></div>
+            <div class="search-toggle-icon dw dw-search2" data-toggle="header_search"></div>
+            <div class="header-search">
+            </div>
+        </div>
+        <div class="header-right">
+
+            <div class="user-info-dropdown">
+                <div class="dropdown">
+                    <a class="dropdown-toggle" href="#" role="button" data-toggle="dropdown">
+                        <span class="user-icon">
+                            <asp:Image ID="imgusr" runat="server" />
+                            <%--  <img src="vendors/images/photo1.jpg" style="height:50px;width:50px;" alt="">--%>
+                        </span>
+                        <span class="user-name" runat="server" id="nm">Admin</span>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
+
+                        <a class="dropdown-item" href="profile.aspx"><i class="dw dw-user1"></i>Profile</a>
+
+                        <a class="dropdown-item" href="" runat="server" id="prof" onserverclick="prof_ServerClick"><i class="dw dw-logout"></i>Log Out</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="left-side-bar">
+        <div class="brand-logo">
+            <a href="../home.aspx" target="_blank">
+                <b>Visualiser le site</b>
+                <hr />
+            </a>
+            <div class="close-sidebar" data-toggle="left-sidebar-close">
+                <i class="ion-close-round"></i>
+            </div>
+        </div>
+        <div class="menu-block customscroll">
+            <div class="sidebar-menu">
+                <ul id="accordion-menu">
+                    <li>
+                        <a href="dashboard.aspx" class="dropdown-toggle no-arrow">
+                            <span class="micon dw dw-diagram"></span><span class="mtext">Tableau de Bord</span>
+                        </a>
+                    </li>
+
+
+                    <li class="dropdown">
+                        <a href="javascript:;" class="dropdown-toggle">
+                            <span class="micon dw dw-list3"></span><span class="mtext">Personnel</span>
+                        </a>
+                        <ul class="submenu">
+                            <% if (AfficherMenu("addpersonnel"))
+                                { %>
+                            <li><a href="personnel.aspx">Personnel</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("listpersonnel"))
+                                { %>
+                            <li><a href="listpersonnel.aspx">Liste des Personnels</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("addrole"))
+                                { %>
+                            <li><a href="role.aspx">Rôles des Personnes</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("listrole"))
+                                { %>
+                            <li><a href="listrole.aspx">Liste des Roles des Personnels</a></li>
+                            <% } %>
+                        </ul>
+                    </li>
+
+
+                    <li class="dropdown">
+
+                        <a href="javascript:;" class="dropdown-toggle">
+                            <span class="micon dw dw-list3"></span><span class="mtext">Nouvelles/Activités</span>
+                        </a>
+
+                        <ul class="submenu">
+                            <% if (AfficherMenu("addnews"))
+                                { %>
+                            <li><a href="news.aspx">Nouvelle activité</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("listnews"))
+                                { %>
+                            <li><a href="listnews.aspx">Liste des activités</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("listcomment"))
+                                { %>
+                            <li><a href="listcomment.aspx">Commentaires des activités</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("addtag"))
+                                { %>
+                            <li><a href="tags.aspx">Tag des publications</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("listtag"))
+                                { %>
+                            <li><a href="listtags.aspx">Liste des Tag des publications</a></li>
+                            <% } %>
+                        </ul>
+                    </li>
+
+
+
+                    <li class="dropdown">
+
+                        <a href="javascript:;" class="dropdown-toggle">
+                            <span class="micon dw dw-list3"></span><span class="mtext">Projets</span>
+                        </a>
+                        <ul class="submenu">
+                            <% if (AfficherMenu("addprojet"))
+                                { %>
+                            <li><a href="projet.aspx">Nouveau projet</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("listprojet"))
+                                { %>
+                            <li><a href="listprojet.aspx">Liste des projets</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("addprojetactivite"))
+                                { %>
+                            <li><a href="projetactivite.aspx">Nouvelles activités d'un projet</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("listprojetactivite"))
+                                { %>
+                            <li><a href="listprojetactivite.aspx">Liste des activités des projets</a></li>
+                            <% } %>
+                        </ul>
+
+                    </li>
+
+
+                    <li class="dropdown">
+
+                        <a href="javascript:;" class="dropdown-toggle">
+                            <span class="micon dw dw-list3"></span><span class="mtext">Domaines d'Intervention</span>
+                        </a>
+                        <ul class="submenu">
+                            <% if (AfficherMenu("adddomaine"))
+                                { %>
+                            <li><a href="domaine.aspx">Nouveau domaine d'activité</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("listdomaine"))
+                                { %>
+                            <li><a href="listdomaine.aspx">Liste des domaines d'activité</a></li>
+                            <% } %>
+                        </ul>
+
+                    </li>
+
+
+                    <li class="dropdown">
+
+                        <a href="javascript:;" class="dropdown-toggle">
+                            <span class="micon dw dw-list3"></span><span class="mtext">Galerie</span>
+                        </a>
+                        <ul class="submenu">
+                            <% if (AfficherMenu("addgalerie"))
+                                { %>
+                            <li><a href="galerie_photo.aspx">Nouvelle photos</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("listgalerie"))
+                                { %>
+                            <li><a href="listgalerie.aspx">Liste des photos</a></li>
+                            <% } %>
+                        </ul>
+
+                    </li>
+                    <li class="dropdown">
+
+                        <a href="javascript:;" class="dropdown-toggle">
+                            <span class="micon dw dw-list3"></span><span class="mtext">Partenaires</span>
+                        </a>
+                        <ul class="submenu">
+                            <% if (AfficherMenu("addpartenaire"))
+                                { %>
+                            <li><a href="partenaires.aspx">Nouveau Partenaire</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("listpartenaire"))
+                                { %>
+                            <li><a href="listpartenaire.aspx">Liste des partenaires</a></li>
+                            <% } %>
+                        </ul>
+
+                    </li>
+
+                    <li class="dropdown">
+
+                        <a href="javascript:;" class="dropdown-toggle">
+                            <span class="micon dw dw-list3"></span><span class="mtext">Parcours Historique</span>
+                        </a>
+                        <ul class="submenu">
+                            <% if (AfficherMenu("addhistorique"))
+                                { %>
+                            <li><a href="historique.aspx">Nouvelle Historique</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("listhistorique"))
+                                { %>
+                            <li><a href="listhistorique.aspx">Liste des Historiques</a></li>
+                            <% } %>
+                        </ul>
+
+                    </li>
+
+                    <li class="dropdown">
+
+                        <a href="javascript:;" class="dropdown-toggle">
+                            <span class="micon dw dw-list3"></span><span class="mtext">Questions/Réponses</span>
+                        </a>
+                        <ul class="submenu">
+                            <% if (AfficherMenu("addfaq"))
+                                { %>
+                            <li><a href="faq.aspx">Nouvelle Question</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("listfaq"))
+                                { %>
+                            <li><a href="listfaq.aspx">Liste des Questions/Réponses</a></li>
+                            <% } %>
+                        </ul>
+
+                    </li>
+
+                    <li class="dropdown">
+
+                        <a href="javascript:;" class="dropdown-toggle">
+                            <span class="micon dw dw-list3"></span><span class="mtext">Rapports</span>
+                        </a>
+                        <ul class="submenu">
+                            <% if (AfficherMenu("addrapport"))
+                                { %>
+                            <li><a href="rapport.aspx">Nouveau Rapport</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("listrapport"))
+                                { %>
+                            <li><a href="listrapport.aspx">Liste des rapports</a></li>
+                            <% } %>
+                        </ul>
+
+                    </li>
+
+                    <li>
+
+                        <a href="javascript:;" class="dropdown-toggle">
+                            <span class="micon dw dw-edit-2"></span><span class="mtext">Parammetrage du Site</span>
+                        </a>
+                        <ul class="submenu">
+                            <% if (AfficherMenu("paramettresgeneraux"))
+                                { %>
+                            <li><a href="paramettresgeneraux.aspx">Paramettres Généraux</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("addmission"))
+                                { %>
+                            <li><a href="missions.aspx">Missions</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("listmission"))
+                                { %>
+                            <li><a href="listmission.aspx">Liste des Missions</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("addrole"))
+                                { %>
+                            <li><a href="role.aspx">Roles des utilisateurs</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("listrole"))
+                                { %>
+                            <li><a href="listrole.aspx">Liste des Roles des utilisateurs</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("addmenu"))
+                                { %>
+                            <li><a href="menu.aspx">Menus</a></li>
+                            <% } %>
+                            <% if (AfficherMenu("addpermission"))
+                                { %>
+                            <li><a href="permission.aspx">Droit d'accès au logiciel</a></li>
+                            <% } %>
+                        </ul>
+
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="mobile-menu-overlay"></div>
+    <div class="main-container">
+        <form id="form1" runat="server">
+            <div>
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+        </form>
+    </div>
+    <!-- js -->
+    <script src="vendors/scripts/core.js"></script>
+    <script src="vendors/scripts/script.min.js"></script>
+    <script src="vendors/scripts/process.js"></script>
+    <script src="vendors/scripts/layout-settings.js"></script>
+    <script src="src/plugins/apexcharts/apexcharts.min.js"></script>
+    <script src="src/plugins/datatables/js/jquery.dataTables.min.js"></script>
+    <script src="src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
+    <script src="src/plugins/datatables/js/dataTables.responsive.min.js"></script>
+    <script src="src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
+    <script src="vendors/scripts/dashboard.js"></script>
+
+</body>
+</html>

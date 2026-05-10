@@ -1,0 +1,150 @@
+GO
+BACKUP DATABASE bdcordb
+TO DISK = 'c:\decor.bak'
+   WITH FORMAT,
+      MEDIANAME = 'SQLServerBackups',
+      NAME = 'Full Backup of SQLTestDB';
+GO
+
+GO
+BACKUP DATABASE RCFDB
+TO DISK = 'D:\RCFDBV21.bak'
+   WITH FORMAT,
+      MEDIANAME = 'SQLServerBackups',
+      NAME = 'Full Backup of SQLTestDB';
+GO
+
+
+GO
+BACKUP DATABASE kithubdb
+TO DISK = 'D:\kithubdbNouv.bak'
+   WITH FORMAT,
+      MEDIANAME = 'SQLServerBackups',
+      NAME = 'Full Backup of SQLTestDB';
+GO
+
+GO
+BACKUP DATABASE stockdb
+TO DISK = 'D:\stockdb1711.bak'
+   WITH FORMAT,
+      MEDIANAME = 'SQLServerBackups',
+      NAME = 'Full Backup of SQLTestDB';
+GO
+
+restore database ICPDB2 from disk='C:\Users\GLICE\Desktop\Mes Setup\ICP\ICPDBV1.BAK';
+
+RESTORE DATABASE ICPDB
+FROM DISK = 'C:\Users\GLICE\Desktop\Mes Setup\ICP\ICPDBV1.BAK'
+WITH REPLACE
+
+
+(localDB)\MSSQLLocalDB
+
+Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=stock_parc_informatique;Integrated Security=True"
+vspublish.local
+
+***ajout de colonne***
+ALTER TABLE dbo.doc_exa ADD column_b VARCHAR(20) NULL, column_c INT NULL ;
+--------------------------------------------------------------------------------------------
+Restore FILELISTONLY FROM DISK='D:\gestion_MA.BAK'
+
+RESTORE DATABASE gestion_MA
+FROM DISK = 'D:\gestion_MA.BAK'
+WITH MOVE 'gestion_MA' to 'D:\gestion_MA.mdf',
+move 'gestion_MA_log' to 'D:\gestion_MA_log.ldf',
+REPlACE;
+------------------------------------------------------------------------------------------------
+Restore FILELISTONLY FROM DISK='D:\Ihuriho\lincomdb.BAK'
+
+RESTORE DATABASE IhuriroDB 
+FROM DISK = 'D:\Ihuriho\lincomdb.BAK'
+WITH MOVE 'LincomDB' to 'D:\Ihuriho\LincomDB.mdf',
+move 'LincomDB_log' to 'D:\Ihuriho\LincomDB_log.ldf',
+REPlACE;
+====================================================================================================
+Restore FILELISTONLY FROM DISK='D:\RefeadesDB\Refeadesdb.bak'
+
+RESTORE DATABASE RefeadesDB 
+FROM DISK = 'D:\RefeadesDB\Refeadesdb.bak'
+WITH MOVE 'Sitewebdb' to 'D:\RefeadesDB\Sitewebdb.mdf',
+move 'Sitewebdb_log' to 'D:\RefeadesDB\Sitewebdb_log.ldf',
+REPlACE;
+
+===========================================================================================
+restore database ICPDB2 from disk='C:\Users\GLICE\Desktop\Mes Setup\ICP\ICPDBV1.BAK';
+
+Restore FILELISTONLY FROM DISK='C:\Users\GLICE\Desktop\Mes Setup\ICP\ICPDBV1.BAK'
+
+RESTORE DATABASE ICPDB
+FROM DISK = 'C:\Users\GLICE\Desktop\Mes Setup\ICP\ICPDBV1.BAK'
+WITH MOVE 'ICPDB' to 'C:\Users\GLICE\Desktop\Mes Setup\icp\icpdb.mdf',
+move 'ICPDB_log' to 'C:\Users\GLICE\Desktop\Mes Setup\icp\icpdb.ldf',
+REPlACE;
+--------------------------------------------------------------------------------------------------
+Restore FILELISTONLY FROM DISK='C:\Users\Ernest Ferdinand\Documents\RCF Document\RCFDB_2022-12-16_18-00-48\RCFDB.BAK'
+
+RESTORE DATABASE RCF
+FROM DISK = 'C:\Users\Ernest Ferdinand\Documents\RCF Document\RCFDB_2022-12-16_18-00-48\RCFDB.BAK'
+WITH MOVE 'RCFDB' to 'C:\Users\Ernest Ferdinand\Documents\RCF Document\RCFDB_2022-12-16_18-00-48\RCFDB.mdf',
+move 'RCFDB_log' to 'C:\Users\Ernest Ferdinand\Documents\RCF Document\RCFDB_2022-12-16_18-00-48\RCFDB.ldf',
+REPlACE;
+
+==========================================================================================4
+Restore FILELISTONLY FROM DISK='C:\Users\Ernest Ferdinand\Desktop\Vehicle Fleet Managment\MINISTRY_DB.bak'
+
+RESTORE DATABASE MINISTRY_DB
+FROM DISK = 'C:\Users\Ernest Ferdinand\Desktop\Vehicle Fleet Managment\MINISTRY_DB.bak'
+WITH MOVE 'MINISTRY_DB' to 'C:\Users\Ernest Ferdinand\Desktop\Vehicle Fleet Managment\MINISTRY_DB.mdf',
+move 'MINISTRY_DB_log' to 'C:\Users\Ernest Ferdinand\Desktop\Vehicle Fleet Managment\MINISTRY_DB_log.ldf',
+REPlACE;
+==========================================================================================
+Restore FILELISTONLY FROM DISK='C:\Users\Ernest Ferdinand\Documents\BSSWeb\BSSV2.BAK'
+
+RESTORE DATABASE BSSV2
+FROM DISK = 'C:\Users\Ernest Ferdinand\Documents\BSSWeb\BSSV2.BAK'
+WITH MOVE 'CBSOFT' to 'C:\Users\Ernest Ferdinand\Documents\BSSWeb\CBSOFT.mdf',
+move 'CBSOFT_log' to 'C:\Users\Ernest Ferdinand\Documents\BSSWeb\CBSOFT_log.ldf',
+REPlACE;
+
+Restore FILELISTONLY FROM DISK='C:\Users\Ernest Ferdinand\Documents\simdb.bak'
+
+RESTORE DATABASE simdb
+FROM DISK = 'C:\Users\Ernest Ferdinand\Documents\simdb.BAK'
+WITH MOVE 'simdb' to 'C:\Users\Ernest Ferdinand\Documents\simdb.mdf',
+move 'simdb_log' to 'C:\Users\Ernest Ferdinand\Documents\simdb_log.ldf',
+REPlACE;
+
+===========================================================================================
+Restore FILELISTONLY FROM DISK='E:\Fleet\lincomdb.bak'
+
+RESTORE DATABASE MINISTRY_DB
+FROM DISK = 'E:\Fleet\nombackup.bak'
+WITH MOVE 'MINISTRY_DB' to 'E:\Fleet\MINISTRY_DB.mdf',
+move 'MINISTRY_DB_log' to 'E:\Fleet\MINISTRY_DB_log.ldf',
+REPlACE;
+
+==================================Restauration ==============================================
+1.creer une bd au choix
+2.creer backup
+
+Restore FILELISTONLY FROM DISK='E:\Mes Setup\InnoTech Projects\ENPDATA\ENPDATA_DB.BAK'
+
+RESTORE DATABASE ENPDATA
+FROM DISK = 'E:\Mes Setup\InnoTech Projects\ENPDATA\ENPDATA_DB.BAK'
+WITH MOVE 'ICPWEB' to 'E:\Mes Setup\InnoTech Projects\ENPDATA\ICPWEB.mdf',
+move 'ICPWEB_log' to 'E:\Mes Setup\InnoTech Projects\ENPDATA\ICPWEB_log.ldf',
+REPlACE;
+============================================================================================
+
+username:evariste, pswd 1230
+
+
+Go
+Restore FILELISTONLY FROM DISK='C:\Users\GLICE\Desktop\Mes Setup\ICP\ICPDBV1.BAK'
+
+RESTORE DATABASE ICPDB2
+FROM DISK = 'C:\Users\GLICE\Desktop\Mes Setup\ICP\ICPDBV1.BAK'
+WITH MOVE 'ICPDB' to 'C:\Users\GLICE\Desktop\Mes Setup\icp\icpdb.mdf',
+move 'ICPDB_log' to 'C:\Users\GLICE\Desktop\Mes Setup\icp\icpdb.ldf',
+REPLACE;
+Go

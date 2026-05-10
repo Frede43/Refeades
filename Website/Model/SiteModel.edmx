@@ -1,0 +1,1198 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="SitewebdbModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="BLOG">
+          <Key>
+            <PropertyRef Name="IDEDU" />
+          </Key>
+          <Property Name="IDEDU" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IDCAT" Type="int" />
+          <Property Name="titre" Type="nvarchar(max)" />
+          <Property Name="name" Type="nvarchar(max)" />
+          <Property Name="Somaire" Type="nvarchar(max)" />
+          <Property Name="description" Type="nvarchar(max)" />
+          <Property Name="photo" Type="varchar" MaxLength="200" />
+          <Property Name="presentateur" Type="varchar" MaxLength="200" />
+          <Property Name="video" Type="varchar" MaxLength="200" />
+          <Property Name="status" Type="varchar" MaxLength="200" />
+          <Property Name="NombreVues" Type="int" />
+          <Property Name="DatePub" Type="varchar" MaxLength="200" />
+          <Property Name="TYPEBLOG" Type="varchar" MaxLength="100" />
+          <Property Name="TYPEEVENT" Type="int" />
+          <Property Name="Tag" Type="varchar" MaxLength="100" />
+          <Property Name="Pdf" Type="varchar" MaxLength="200" />
+          <Property Name="Addededby" Type="bigint" />
+          <Property Name="Mois" Type="varchar" MaxLength="200" />
+          <Property Name="Annee" Type="varchar" MaxLength="200" />
+          <Property Name="Slug" Type="nvarchar(max)" />
+          <Property Name="Url" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="BLOGCOMMENT">
+          <Key>
+            <PropertyRef Name="blogcomment_id" />
+          </Key>
+          <Property Name="blogcomment_id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="blog_id" Type="bigint" />
+          <Property Name="name" Type="varchar" MaxLength="500" />
+          <Property Name="comment" Type="text" />
+          <Property Name="DatePub" Type="varchar" MaxLength="500" />
+          <Property Name="status" Type="varchar" MaxLength="500" />
+          <Property Name="etat" Type="varchar" MaxLength="500" />
+          <Property Name="MOIS" Type="varchar" MaxLength="500" />
+          <Property Name="ANNEE" Type="varchar" MaxLength="500" />
+          <Property Name="photo" Type="varchar" MaxLength="500" />
+          <Property Name="like" Type="int" />
+          <Property Name="dislike" Type="int" />
+          <Property Name="lu" Type="varchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="CATEGORIE">
+          <Key>
+            <PropertyRef Name="IDCAT" />
+          </Key>
+          <Property Name="IDCAT" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NMCAT" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="DESCRPITCAT" Type="nvarchar(max)" />
+          <Property Name="name" Type="nvarchar(max)" />
+          <Property Name="Img" Type="varchar" MaxLength="200" />
+          <Property Name="typedom" Type="varchar" MaxLength="200" />
+          <Property Name="docdom" Type="varchar" MaxLength="200" />
+          <Property Name="status" Type="varchar" MaxLength="200" />
+          <Property Name="etat" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="CHAMBRE">
+          <Key>
+            <PropertyRef Name="IDCHAMB" />
+          </Key>
+          <Property Name="IDCHAMB" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NMCHAMB" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="NBRECHAMB" Type="int" Nullable="false" />
+          <Property Name="NMPRESID" Type="varchar" MaxLength="200" />
+          <Property Name="PHOTOPRESID" Type="varchar" MaxLength="200" />
+          <Property Name="EMAILPRESID" Type="varchar" MaxLength="200" />
+          <Property Name="TELPRESID" Type="varchar" MaxLength="200" />
+          <Property Name="QUOTEPRESID" Type="varchar" MaxLength="200" />
+          <Property Name="PHOTO1" Type="varchar" MaxLength="200" />
+          <Property Name="MOTCLE1" Type="varchar" MaxLength="200" />
+          <Property Name="PHOTO2" Type="varchar" MaxLength="200" />
+          <Property Name="MOTCLE2" Type="varchar" MaxLength="200" />
+          <Property Name="PHOTO3" Type="varchar" MaxLength="200" />
+          <Property Name="MOTCLE3" Type="varchar" MaxLength="200" />
+          <Property Name="DESCRIPTION" Type="text" />
+          <Property Name="PDF" Type="varchar" MaxLength="200" />
+          <Property Name="STATUS" Type="varchar" MaxLength="200" />
+          <Property Name="TYPECHAMBRE" Type="varchar" MaxLength="200" />
+          <Property Name="PHOTO" Type="varchar" MaxLength="200" />
+          <Property Name="CODEPARENT" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="CHAMBREDETAIL">
+          <Key>
+            <PropertyRef Name="IDCHAMBDETAIL" />
+          </Key>
+          <Property Name="IDCHAMBDETAIL" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IDCHAMB" Type="int" />
+          <Property Name="NMCHAMB" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="NBREMEMB" Type="int" Nullable="false" />
+          <Property Name="PHOTOPRESID" Type="varchar" MaxLength="200" />
+          <Property Name="EMAILPRESID" Type="varchar" MaxLength="200" />
+          <Property Name="TELPRESID" Type="varchar" MaxLength="200" />
+          <Property Name="QUOTEPRESID" Type="varchar" MaxLength="200" />
+          <Property Name="PHOTO1" Type="varchar" MaxLength="200" />
+          <Property Name="MOTCLE1" Type="varchar" MaxLength="200" />
+          <Property Name="PHOTO2" Type="varchar" MaxLength="200" />
+          <Property Name="MOTCLE2" Type="varchar" MaxLength="200" />
+          <Property Name="PHOTO3" Type="varchar" MaxLength="200" />
+          <Property Name="MOTCLE3" Type="varchar" MaxLength="200" />
+          <Property Name="DESCRIPTION" Type="text" />
+          <Property Name="PDF" Type="varchar" MaxLength="200" />
+          <Property Name="STATUS" Type="varchar" MaxLength="200" />
+          <Property Name="TYPECHAMBRE" Type="varchar" MaxLength="200" />
+          <Property Name="PHOTO" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="COMPANYSETTING">
+          <Key>
+            <PropertyRef Name="id_companySetting" />
+          </Key>
+          <Property Name="id_companySetting" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="system_name" Type="nvarchar(max)" />
+          <Property Name="email_system" Type="varchar" MaxLength="100" />
+          <Property Name="password" Type="varchar" MaxLength="100" />
+          <Property Name="titre_system" Type="nvarchar(max)" />
+          <Property Name="adresse" Type="nvarchar(max)" />
+          <Property Name="tel" Type="nvarchar(max)" />
+          <Property Name="Idfcbk" Type="varchar" MaxLength="100" />
+          <Property Name="Idwhtsp" Type="varchar" MaxLength="100" />
+          <Property Name="IdStragram" Type="varchar" MaxLength="100" />
+          <Property Name="Idtwitter" Type="varchar" MaxLength="100" />
+          <Property Name="Idyoutube" Type="varchar" MaxLength="100" />
+          <Property Name="IdLinkedIn" Type="varchar" MaxLength="100" />
+          <Property Name="titre_categorie" Type="text" />
+          <Property Name="descript_categorie" Type="text" />
+          <Property Name="titre_service" Type="text" />
+          <Property Name="descript_service" Type="text" />
+          <Property Name="faq" Type="text" />
+          <Property Name="logo" Type="text" />
+          <Property Name="sceau" Type="text" />
+          <Property Name="bp" Type="text" />
+          <Property Name="RC" Type="text" />
+          <Property Name="NIF" Type="text" />
+          <Property Name="fax" Type="text" />
+          <Property Name="siteweb" Type="text" />
+          <Property Name="therme_condition" Type="text" />
+          <Property Name="about" Type="text" />
+          <Property Name="Footer_text" Type="text" />
+        </EntityType>
+        <EntityType Name="DroitAuxMenus">
+          <Key>
+            <PropertyRef Name="Rowid" />
+          </Key>
+          <Property Name="Rowid" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_role" Type="int" Nullable="false" />
+          <Property Name="Code_Menu" Type="bigint" Nullable="false" />
+          <Property Name="Access" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="message_site">
+          <Key>
+            <PropertyRef Name="message_site_id" />
+          </Key>
+          <Property Name="message_site_id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name_exp" Type="varchar" MaxLength="100" />
+          <Property Name="tel_exp" Type="varchar" MaxLength="200" />
+          <Property Name="mail_exp" Type="varchar" MaxLength="200" />
+          <Property Name="message" Type="text" />
+          <Property Name="timestamp" Type="varchar" MaxLength="200" />
+          <Property Name="vied" Type="varchar" MaxLength="10" />
+          <Property Name="reply" Type="text" />
+          <Property Name="other" Type="text" />
+          <Property Name="type_msg" Type="varchar" MaxLength="100" />
+          <Property Name="dateenvoie_msg" Type="varchar" MaxLength="100" />
+          <Property Name="datevue_msg" Type="varchar" MaxLength="100" />
+          <Property Name="status_msg" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="MISSIONSITE">
+          <Key>
+            <PropertyRef Name="IDMISSIONSITE" />
+          </Key>
+          <Property Name="IDMISSIONSITE" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NMSERV" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="text" />
+          <Property Name="STATUS" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="MNU">
+          <Key>
+            <PropertyRef Name="Code_Menu" />
+          </Key>
+          <Property Name="Code_Menu" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="INTITULE_MENU" Type="varchar" MaxLength="255" />
+          <Property Name="Url_Menu" Type="varchar" MaxLength="255" />
+          <Property Name="Image_Menu" Type="varchar" MaxLength="255" />
+          <Property Name="Code_Parent" Type="int" />
+          <Property Name="Active" Type="int" />
+        </EntityType>
+        <EntityType Name="PARAMETTRESITE">
+          <Key>
+            <PropertyRef Name="id_siteSetting" />
+          </Key>
+          <Property Name="id_siteSetting" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="photo_home" Type="varchar" MaxLength="500" />
+          <Property Name="photo_home1" Type="varchar" MaxLength="500" />
+          <Property Name="photo_home2" Type="varchar" MaxLength="500" />
+          <Property Name="photo_home3" Type="varchar" MaxLength="500" />
+          <Property Name="photo_home4" Type="varchar" MaxLength="500" />
+          <Property Name="photo_home5" Type="varchar" MaxLength="500" />
+          <Property Name="photo_home6" Type="varchar" MaxLength="500" />
+          <Property Name="photo_home7" Type="varchar" MaxLength="500" />
+          <Property Name="photo_home8" Type="varchar" MaxLength="500" />
+          <Property Name="mes_home" Type="text" />
+          <Property Name="mes_home1" Type="text" />
+          <Property Name="mes_home2" Type="text" />
+          <Property Name="mes_titr" Type="text" />
+          <Property Name="mes_titr1" Type="text" />
+          <Property Name="mes_titr2" Type="text" />
+          <Property Name="mes_titre" Type="text" />
+          <Property Name="mes_titre1" Type="text" />
+          <Property Name="mes_titre2" Type="text" />
+          <Property Name="mes_titl" Type="text" />
+          <Property Name="mes_titl1" Type="text" />
+          <Property Name="mes_titl2" Type="text" />
+          <Property Name="photo_temoignage" Type="varchar" MaxLength="500" />
+          <Property Name="photo_programme" Type="varchar" MaxLength="500" />
+          <Property Name="photo_rapport" Type="varchar" MaxLength="500" />
+          <Property Name="photo_contact" Type="varchar" MaxLength="500" />
+          <Property Name="photo_about" Type="varchar" MaxLength="500" />
+          <Property Name="mes_about" Type="text" />
+          <Property Name="photo_service" Type="varchar" MaxLength="500" />
+          <Property Name="mes_service" Type="text" />
+          <Property Name="photo_equipe" Type="varchar" MaxLength="500" />
+          <Property Name="mes_equipe" Type="text" />
+          <Property Name="photo_blog" Type="varchar" MaxLength="500" />
+          <Property Name="mes_blog" Type="text" />
+          <Property Name="photo_publicite" Type="varchar" MaxLength="500" />
+          <Property Name="mot_publicite" Type="text" />
+          <Property Name="about_contexte" Type="text" />
+          <Property Name="about_contexte_photo" Type="varchar" MaxLength="500" />
+          <Property Name="about_intervention" Type="text" />
+          <Property Name="about_intervention_photo" Type="varchar" MaxLength="500" />
+          <Property Name="about_cible" Type="text" />
+          <Property Name="about_cible_photo" Type="text" />
+          <Property Name="about_vision" Type="text" />
+          <Property Name="about_mission" Type="text" />
+          <Property Name="about_vision_photo" Type="varchar" MaxLength="500" />
+          <Property Name="video_presentation" Type="varchar" MaxLength="500" />
+          <Property Name="chiffre_membre" Type="varchar" MaxLength="500" />
+          <Property Name="chiffre_persimpacte" Type="varchar" MaxLength="500" />
+          <Property Name="chiffre_anneexperience" Type="varchar" MaxLength="500" />
+          <Property Name="Titrerep" Type="varchar" MaxLength="100" />
+          <Property Name="question" Type="varchar" MaxLength="100" />
+          <Property Name="Photoquest" Type="varchar" MaxLength="100" />
+          <Property Name="rep" Type="nvarchar(max)" />
+          <Property Name="question1" Type="text" />
+          <Property Name="Titrerep1" Type="text" />
+          <Property Name="rep1" Type="text" />
+          <Property Name="Photoquest1" Type="varchar" MaxLength="100" />
+          <Property Name="question2" Type="text" />
+          <Property Name="Titrerep2" Type="text" />
+          <Property Name="rep2" Type="text" />
+          <Property Name="Photoquest2" Type="varchar" MaxLength="100" />
+          <Property Name="question3" Type="text" />
+          <Property Name="Titrerep3" Type="text" />
+          <Property Name="rep3" Type="text" />
+          <Property Name="Photoquest3" Type="varchar" MaxLength="100" />
+          <Property Name="question4" Type="text" />
+          <Property Name="Titrerep4" Type="text" />
+          <Property Name="rep4" Type="text" />
+          <Property Name="Photoquest4" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="PARTENAIRE">
+          <Key>
+            <PropertyRef Name="IDPART" />
+          </Key>
+          <Property Name="IDPART" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PARTEN_name" Type="varchar" MaxLength="200" />
+          <Property Name="email_system" Type="varchar" MaxLength="200" />
+          <Property Name="SITE_system" Type="varchar" MaxLength="200" />
+          <Property Name="tel" Type="varchar" MaxLength="200" />
+          <Property Name="logo" Type="varchar" MaxLength="200" />
+          <Property Name="STATUS" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="PERSONNEL">
+          <Key>
+            <PropertyRef Name="IDPERS" />
+          </Key>
+          <Property Name="IDPERS" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MATRIPERS" Type="varchar" MaxLength="100" />
+          <Property Name="DTENSC" Type="varchar" MaxLength="100" />
+          <Property Name="NMPERS" Type="varchar" MaxLength="100" />
+          <Property Name="NTLTE" Type="varchar" MaxLength="30" />
+          <Property Name="NIV_EUDE" Type="varchar" MaxLength="100" />
+          <Property Name="CNI" Type="varchar" MaxLength="100" />
+          <Property Name="phone" Type="varchar" MaxLength="100" />
+          <Property Name="email" Type="varchar" MaxLength="100" />
+          <Property Name="username" Type="varchar" MaxLength="100" />
+          <Property Name="password" Type="varchar" MaxLength="100" />
+          <Property Name="adresse_complete" Type="varchar" MaxLength="100" />
+          <Property Name="ADD_by" Type="int" />
+          <Property Name="DATEENREG" Type="varchar" MaxLength="100" />
+          <Property Name="etat" Type="varchar" MaxLength="50" />
+          <Property Name="id_role" Type="int" />
+          <Property Name="PHOTO" Type="varchar" MaxLength="100" />
+          <Property Name="DATEEMBAUCHE" Type="varchar" MaxLength="100" />
+          <Property Name="ACCES" Type="int" />
+          <Property Name="Statusconnect" Type="varchar" MaxLength="50" />
+          <Property Name="statuapp" Type="varchar" MaxLength="50" />
+          <Property Name="QUOTE" Type="text" />
+        </EntityType>
+        <EntityType Name="role">
+          <Key>
+            <PropertyRef Name="id_role" />
+          </Key>
+          <Property Name="id_role" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nom_role" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="SERVICESITE">
+          <Key>
+            <PropertyRef Name="IDSERVSITE" />
+          </Key>
+          <Property Name="IDSERVSITE" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NMSERV" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="text" />
+          <Property Name="STATUS" Type="varchar" MaxLength="200" />
+          <Property Name="TYPESERVICE" Type="varchar" MaxLength="200" />
+          <Property Name="PHOTO" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="TAG">
+          <Key>
+            <PropertyRef Name="IDTAG" />
+          </Key>
+          <Property Name="IDTAG" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NMTAG" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TAGBLOG">
+          <Key>
+            <PropertyRef Name="IDTAGBL" />
+          </Key>
+          <Property Name="IDTAGBL" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IDTAG" Type="int" />
+          <Property Name="IDEDU" Type="bigint" />
+        </EntityType>
+        <Association Name="EDUEfk">
+          <End Role="CATEGORIE" Type="Self.CATEGORIE" Multiplicity="0..1" />
+          <End Role="BLOG" Type="Self.BLOG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CATEGORIE">
+              <PropertyRef Name="IDCAT" />
+            </Principal>
+            <Dependent Role="BLOG">
+              <PropertyRef Name="IDCAT" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="oefk">
+          <End Role="MNU" Type="Self.MNU" Multiplicity="1" />
+          <End Role="DroitAuxMenus" Type="Self.DroitAuxMenus" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MNU">
+              <PropertyRef Name="Code_Menu" />
+            </Principal>
+            <Dependent Role="DroitAuxMenus">
+              <PropertyRef Name="Code_Menu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="permfk">
+          <End Role="role" Type="Self.role" Multiplicity="1" />
+          <End Role="DroitAuxMenus" Type="Self.DroitAuxMenus" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="role">
+              <PropertyRef Name="id_role" />
+            </Principal>
+            <Dependent Role="DroitAuxMenus">
+              <PropertyRef Name="id_role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="SitewebdbModelStoreContainer">
+          <EntitySet Name="BLOG" EntityType="Self.BLOG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BLOGCOMMENT" EntityType="Self.BLOGCOMMENT" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CATEGORIE" EntityType="Self.CATEGORIE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CHAMBRE" EntityType="Self.CHAMBRE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CHAMBREDETAIL" EntityType="Self.CHAMBREDETAIL" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="COMPANYSETTING" EntityType="Self.COMPANYSETTING" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DroitAuxMenus" EntityType="Self.DroitAuxMenus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="message_site" EntityType="Self.message_site" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MISSIONSITE" EntityType="Self.MISSIONSITE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MNU" EntityType="Self.MNU" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PARAMETTRESITE" EntityType="Self.PARAMETTRESITE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PARTENAIRE" EntityType="Self.PARTENAIRE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PERSONNEL" EntityType="Self.PERSONNEL" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="role" EntityType="Self.role" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SERVICESITE" EntityType="Self.SERVICESITE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TAG" EntityType="Self.TAG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TAGBLOG" EntityType="Self.TAGBLOG" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="EDUEfk" Association="Self.EDUEfk">
+            <End Role="CATEGORIE" EntitySet="CATEGORIE" />
+            <End Role="BLOG" EntitySet="BLOG" />
+          </AssociationSet>
+          <AssociationSet Name="oefk" Association="Self.oefk">
+            <End Role="MNU" EntitySet="MNU" />
+            <End Role="DroitAuxMenus" EntitySet="DroitAuxMenus" />
+          </AssociationSet>
+          <AssociationSet Name="permfk" Association="Self.permfk">
+            <End Role="role" EntitySet="role" />
+            <End Role="DroitAuxMenus" EntitySet="DroitAuxMenus" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="SitewebdbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="BLOG">
+          <Key>
+            <PropertyRef Name="IDEDU" />
+          </Key>
+          <Property Name="IDEDU" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDCAT" Type="Int32" />
+          <Property Name="titre" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Somaire" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="photo" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="presentateur" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="video" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="status" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="NombreVues" Type="Int32" />
+          <Property Name="DatePub" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="TYPEBLOG" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="TYPEEVENT" Type="Int32" />
+          <Property Name="Tag" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Pdf" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Addededby" Type="Int64" />
+          <Property Name="Mois" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Annee" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Slug" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Url" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CATEGORIE" Relationship="Self.EDUEfk" FromRole="BLOG" ToRole="CATEGORIE" />
+        </EntityType>
+        <EntityType Name="BLOGCOMMENT">
+          <Key>
+            <PropertyRef Name="blogcomment_id" />
+          </Key>
+          <Property Name="blogcomment_id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="blog_id" Type="Int64" />
+          <Property Name="name" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="DatePub" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="status" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="etat" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="MOIS" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ANNEE" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="photo" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="like" Type="Int32" />
+          <Property Name="dislike" Type="Int32" />
+          <Property Name="lu" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="CATEGORIE">
+          <Key>
+            <PropertyRef Name="IDCAT" />
+          </Key>
+          <Property Name="IDCAT" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NMCAT" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DESCRPITCAT" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Img" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="typedom" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="docdom" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="status" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="etat" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="BLOGs" Relationship="Self.EDUEfk" FromRole="CATEGORIE" ToRole="BLOG" />
+        </EntityType>
+        <EntityType Name="CHAMBRE">
+          <Key>
+            <PropertyRef Name="IDCHAMB" />
+          </Key>
+          <Property Name="IDCHAMB" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NMCHAMB" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="NBRECHAMB" Type="Int32" Nullable="false" />
+          <Property Name="NMPRESID" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="PHOTOPRESID" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="EMAILPRESID" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="TELPRESID" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="QUOTEPRESID" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="PHOTO1" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="MOTCLE1" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="PHOTO2" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="MOTCLE2" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="PHOTO3" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="MOTCLE3" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="PDF" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="TYPECHAMBRE" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="PHOTO" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="CODEPARENT" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="CHAMBREDETAIL">
+          <Key>
+            <PropertyRef Name="IDCHAMBDETAIL" />
+          </Key>
+          <Property Name="IDCHAMBDETAIL" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDCHAMB" Type="Int32" />
+          <Property Name="NMCHAMB" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="NBREMEMB" Type="Int32" Nullable="false" />
+          <Property Name="PHOTOPRESID" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="EMAILPRESID" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="TELPRESID" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="QUOTEPRESID" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="PHOTO1" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="MOTCLE1" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="PHOTO2" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="MOTCLE2" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="PHOTO3" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="MOTCLE3" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="PDF" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="TYPECHAMBRE" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="PHOTO" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="COMPANYSETTING">
+          <Key>
+            <PropertyRef Name="id_companySetting" />
+          </Key>
+          <Property Name="id_companySetting" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="system_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="email_system" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="password" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="titre_system" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="adresse" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="tel" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Idfcbk" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Idwhtsp" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IdStragram" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Idtwitter" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Idyoutube" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IdLinkedIn" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="titre_categorie" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="descript_categorie" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="titre_service" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="descript_service" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="faq" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="logo" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="sceau" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="bp" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="RC" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="NIF" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="fax" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="siteweb" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="therme_condition" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="about" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Footer_text" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="DroitAuxMenu">
+          <Key>
+            <PropertyRef Name="Rowid" />
+          </Key>
+          <Property Name="Rowid" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_role" Type="Int32" Nullable="false" />
+          <Property Name="Code_Menu" Type="Int64" Nullable="false" />
+          <Property Name="Access" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="MNU" Relationship="Self.oefk" FromRole="DroitAuxMenus" ToRole="MNU" />
+          <NavigationProperty Name="role" Relationship="Self.permfk" FromRole="DroitAuxMenus" ToRole="role" />
+        </EntityType>
+        <EntityType Name="message_site">
+          <Key>
+            <PropertyRef Name="message_site_id" />
+          </Key>
+          <Property Name="message_site_id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name_exp" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="tel_exp" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="mail_exp" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="message" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="timestamp" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="vied" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="reply" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="other" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="type_msg" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="dateenvoie_msg" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="datevue_msg" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="status_msg" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="MISSIONSITE">
+          <Key>
+            <PropertyRef Name="IDMISSIONSITE" />
+          </Key>
+          <Property Name="IDMISSIONSITE" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NMSERV" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="MNU">
+          <Key>
+            <PropertyRef Name="Code_Menu" />
+          </Key>
+          <Property Name="Code_Menu" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INTITULE_MENU" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Url_Menu" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Image_Menu" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Code_Parent" Type="Int32" />
+          <Property Name="Active" Type="Int32" />
+          <NavigationProperty Name="DroitAuxMenus" Relationship="Self.oefk" FromRole="MNU" ToRole="DroitAuxMenus" />
+        </EntityType>
+        <EntityType Name="PARAMETTRESITE">
+          <Key>
+            <PropertyRef Name="id_siteSetting" />
+          </Key>
+          <Property Name="id_siteSetting" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="photo_home" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="photo_home1" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="photo_home2" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="photo_home3" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="photo_home4" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="photo_home5" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="photo_home6" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="photo_home7" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="photo_home8" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="mes_home" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="mes_home1" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="mes_home2" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="mes_titr" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="mes_titr1" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="mes_titr2" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="mes_titre" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="mes_titre1" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="mes_titre2" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="mes_titl" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="mes_titl1" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="mes_titl2" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="photo_temoignage" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="photo_programme" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="photo_rapport" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="photo_contact" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="photo_about" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="mes_about" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="photo_service" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="mes_service" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="photo_equipe" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="mes_equipe" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="photo_blog" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="mes_blog" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="photo_publicite" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="mot_publicite" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="about_contexte" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="about_contexte_photo" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="about_intervention" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="about_intervention_photo" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="about_cible" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="about_cible_photo" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="about_vision" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="about_mission" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="about_vision_photo" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="video_presentation" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="chiffre_membre" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="chiffre_persimpacte" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="chiffre_anneexperience" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Titrerep" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="question" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Photoquest" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="rep" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="question1" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Titrerep1" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="rep1" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Photoquest1" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="question2" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Titrerep2" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="rep2" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Photoquest2" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="question3" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Titrerep3" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="rep3" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Photoquest3" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="question4" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Titrerep4" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="rep4" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Photoquest4" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="PARTENAIRE">
+          <Key>
+            <PropertyRef Name="IDPART" />
+          </Key>
+          <Property Name="IDPART" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PARTEN_name" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="email_system" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="SITE_system" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="tel" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="logo" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="PERSONNEL">
+          <Key>
+            <PropertyRef Name="IDPERS" />
+          </Key>
+          <Property Name="IDPERS" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MATRIPERS" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="DTENSC" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="NMPERS" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="NTLTE" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="NIV_EUDE" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CNI" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="phone" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="username" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="password" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="adresse_complete" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ADD_by" Type="Int32" />
+          <Property Name="DATEENREG" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="etat" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="id_role" Type="Int32" />
+          <Property Name="PHOTO" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="DATEEMBAUCHE" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ACCES" Type="Int32" />
+          <Property Name="Statusconnect" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="statuapp" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="QUOTE" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="role">
+          <Key>
+            <PropertyRef Name="id_role" />
+          </Key>
+          <Property Name="id_role" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nom_role" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="DroitAuxMenus" Relationship="Self.permfk" FromRole="role" ToRole="DroitAuxMenus" />
+        </EntityType>
+        <EntityType Name="SERVICESITE">
+          <Key>
+            <PropertyRef Name="IDSERVSITE" />
+          </Key>
+          <Property Name="IDSERVSITE" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NMSERV" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="TYPESERVICE" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="PHOTO" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="TAG">
+          <Key>
+            <PropertyRef Name="IDTAG" />
+          </Key>
+          <Property Name="IDTAG" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NMTAG" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TAGBLOG">
+          <Key>
+            <PropertyRef Name="IDTAGBL" />
+          </Key>
+          <Property Name="IDTAGBL" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDTAG" Type="Int32" />
+          <Property Name="IDEDU" Type="Int64" />
+        </EntityType>
+        <Association Name="EDUEfk">
+          <End Role="CATEGORIE" Type="Self.CATEGORIE" Multiplicity="0..1" />
+          <End Role="BLOG" Type="Self.BLOG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CATEGORIE">
+              <PropertyRef Name="IDCAT" />
+            </Principal>
+            <Dependent Role="BLOG">
+              <PropertyRef Name="IDCAT" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="oefk">
+          <End Role="MNU" Type="Self.MNU" Multiplicity="1" />
+          <End Role="DroitAuxMenus" Type="Self.DroitAuxMenu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MNU">
+              <PropertyRef Name="Code_Menu" />
+            </Principal>
+            <Dependent Role="DroitAuxMenus">
+              <PropertyRef Name="Code_Menu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="permfk">
+          <End Role="role" Type="Self.role" Multiplicity="1" />
+          <End Role="DroitAuxMenus" Type="Self.DroitAuxMenu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="role">
+              <PropertyRef Name="id_role" />
+            </Principal>
+            <Dependent Role="DroitAuxMenus">
+              <PropertyRef Name="id_role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Connection" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BLOGs" EntityType="Self.BLOG" />
+          <EntitySet Name="BLOGCOMMENTs" EntityType="Self.BLOGCOMMENT" />
+          <EntitySet Name="CATEGORIEs" EntityType="Self.CATEGORIE" />
+          <EntitySet Name="CHAMBREs" EntityType="Self.CHAMBRE" />
+          <EntitySet Name="CHAMBREDETAILs" EntityType="Self.CHAMBREDETAIL" />
+          <EntitySet Name="COMPANYSETTINGs" EntityType="Self.COMPANYSETTING" />
+          <EntitySet Name="DroitAuxMenus" EntityType="Self.DroitAuxMenu" />
+          <EntitySet Name="message_site" EntityType="Self.message_site" />
+          <EntitySet Name="MISSIONSITEs" EntityType="Self.MISSIONSITE" />
+          <EntitySet Name="MNUs" EntityType="Self.MNU" />
+          <EntitySet Name="PARAMETTRESITEs" EntityType="Self.PARAMETTRESITE" />
+          <EntitySet Name="PARTENAIREs" EntityType="Self.PARTENAIRE" />
+          <EntitySet Name="PERSONNELs" EntityType="Self.PERSONNEL" />
+          <EntitySet Name="roles" EntityType="Self.role" />
+          <EntitySet Name="SERVICESITEs" EntityType="Self.SERVICESITE" />
+          <EntitySet Name="TAGs" EntityType="Self.TAG" />
+          <EntitySet Name="TAGBLOGs" EntityType="Self.TAGBLOG" />
+          <AssociationSet Name="EDUEfk" Association="Self.EDUEfk">
+            <End Role="CATEGORIE" EntitySet="CATEGORIEs" />
+            <End Role="BLOG" EntitySet="BLOGs" />
+          </AssociationSet>
+          <AssociationSet Name="oefk" Association="Self.oefk">
+            <End Role="MNU" EntitySet="MNUs" />
+            <End Role="DroitAuxMenus" EntitySet="DroitAuxMenus" />
+          </AssociationSet>
+          <AssociationSet Name="permfk" Association="Self.permfk">
+            <End Role="role" EntitySet="roles" />
+            <End Role="DroitAuxMenus" EntitySet="DroitAuxMenus" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="SitewebdbModelStoreContainer" CdmEntityContainer="Connection">
+          <EntitySetMapping Name="BLOGs">
+            <EntityTypeMapping TypeName="SitewebdbModel.BLOG">
+              <MappingFragment StoreEntitySet="BLOG">
+                <ScalarProperty Name="IDEDU" ColumnName="IDEDU" />
+                <ScalarProperty Name="IDCAT" ColumnName="IDCAT" />
+                <ScalarProperty Name="titre" ColumnName="titre" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="Somaire" ColumnName="Somaire" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="photo" ColumnName="photo" />
+                <ScalarProperty Name="presentateur" ColumnName="presentateur" />
+                <ScalarProperty Name="video" ColumnName="video" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="NombreVues" ColumnName="NombreVues" />
+                <ScalarProperty Name="DatePub" ColumnName="DatePub" />
+                <ScalarProperty Name="TYPEBLOG" ColumnName="TYPEBLOG" />
+                <ScalarProperty Name="TYPEEVENT" ColumnName="TYPEEVENT" />
+                <ScalarProperty Name="Tag" ColumnName="Tag" />
+                <ScalarProperty Name="Pdf" ColumnName="Pdf" />
+                <ScalarProperty Name="Addededby" ColumnName="Addededby" />
+                <ScalarProperty Name="Mois" ColumnName="Mois" />
+                <ScalarProperty Name="Annee" ColumnName="Annee" />
+                <ScalarProperty Name="Slug" ColumnName="Slug" />
+                <ScalarProperty Name="Url" ColumnName="Url" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BLOGCOMMENTs">
+            <EntityTypeMapping TypeName="SitewebdbModel.BLOGCOMMENT">
+              <MappingFragment StoreEntitySet="BLOGCOMMENT">
+                <ScalarProperty Name="blogcomment_id" ColumnName="blogcomment_id" />
+                <ScalarProperty Name="blog_id" ColumnName="blog_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="comment" ColumnName="comment" />
+                <ScalarProperty Name="DatePub" ColumnName="DatePub" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="etat" ColumnName="etat" />
+                <ScalarProperty Name="MOIS" ColumnName="MOIS" />
+                <ScalarProperty Name="ANNEE" ColumnName="ANNEE" />
+                <ScalarProperty Name="photo" ColumnName="photo" />
+                <ScalarProperty Name="like" ColumnName="like" />
+                <ScalarProperty Name="dislike" ColumnName="dislike" />
+                <ScalarProperty Name="lu" ColumnName="lu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CATEGORIEs">
+            <EntityTypeMapping TypeName="SitewebdbModel.CATEGORIE">
+              <MappingFragment StoreEntitySet="CATEGORIE">
+                <ScalarProperty Name="IDCAT" ColumnName="IDCAT" />
+                <ScalarProperty Name="NMCAT" ColumnName="NMCAT" />
+                <ScalarProperty Name="DESCRPITCAT" ColumnName="DESCRPITCAT" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="Img" ColumnName="Img" />
+                <ScalarProperty Name="typedom" ColumnName="typedom" />
+                <ScalarProperty Name="docdom" ColumnName="docdom" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="etat" ColumnName="etat" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CHAMBREs">
+            <EntityTypeMapping TypeName="SitewebdbModel.CHAMBRE">
+              <MappingFragment StoreEntitySet="CHAMBRE">
+                <ScalarProperty Name="IDCHAMB" ColumnName="IDCHAMB" />
+                <ScalarProperty Name="NMCHAMB" ColumnName="NMCHAMB" />
+                <ScalarProperty Name="NBRECHAMB" ColumnName="NBRECHAMB" />
+                <ScalarProperty Name="NMPRESID" ColumnName="NMPRESID" />
+                <ScalarProperty Name="PHOTOPRESID" ColumnName="PHOTOPRESID" />
+                <ScalarProperty Name="EMAILPRESID" ColumnName="EMAILPRESID" />
+                <ScalarProperty Name="TELPRESID" ColumnName="TELPRESID" />
+                <ScalarProperty Name="QUOTEPRESID" ColumnName="QUOTEPRESID" />
+                <ScalarProperty Name="PHOTO1" ColumnName="PHOTO1" />
+                <ScalarProperty Name="MOTCLE1" ColumnName="MOTCLE1" />
+                <ScalarProperty Name="PHOTO2" ColumnName="PHOTO2" />
+                <ScalarProperty Name="MOTCLE2" ColumnName="MOTCLE2" />
+                <ScalarProperty Name="PHOTO3" ColumnName="PHOTO3" />
+                <ScalarProperty Name="MOTCLE3" ColumnName="MOTCLE3" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PDF" ColumnName="PDF" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="TYPECHAMBRE" ColumnName="TYPECHAMBRE" />
+                <ScalarProperty Name="PHOTO" ColumnName="PHOTO" />
+                <ScalarProperty Name="CODEPARENT" ColumnName="CODEPARENT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CHAMBREDETAILs">
+            <EntityTypeMapping TypeName="SitewebdbModel.CHAMBREDETAIL">
+              <MappingFragment StoreEntitySet="CHAMBREDETAIL">
+                <ScalarProperty Name="IDCHAMBDETAIL" ColumnName="IDCHAMBDETAIL" />
+                <ScalarProperty Name="IDCHAMB" ColumnName="IDCHAMB" />
+                <ScalarProperty Name="NMCHAMB" ColumnName="NMCHAMB" />
+                <ScalarProperty Name="NBREMEMB" ColumnName="NBREMEMB" />
+                <ScalarProperty Name="PHOTOPRESID" ColumnName="PHOTOPRESID" />
+                <ScalarProperty Name="EMAILPRESID" ColumnName="EMAILPRESID" />
+                <ScalarProperty Name="TELPRESID" ColumnName="TELPRESID" />
+                <ScalarProperty Name="QUOTEPRESID" ColumnName="QUOTEPRESID" />
+                <ScalarProperty Name="PHOTO1" ColumnName="PHOTO1" />
+                <ScalarProperty Name="MOTCLE1" ColumnName="MOTCLE1" />
+                <ScalarProperty Name="PHOTO2" ColumnName="PHOTO2" />
+                <ScalarProperty Name="MOTCLE2" ColumnName="MOTCLE2" />
+                <ScalarProperty Name="PHOTO3" ColumnName="PHOTO3" />
+                <ScalarProperty Name="MOTCLE3" ColumnName="MOTCLE3" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PDF" ColumnName="PDF" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="TYPECHAMBRE" ColumnName="TYPECHAMBRE" />
+                <ScalarProperty Name="PHOTO" ColumnName="PHOTO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COMPANYSETTINGs">
+            <EntityTypeMapping TypeName="SitewebdbModel.COMPANYSETTING">
+              <MappingFragment StoreEntitySet="COMPANYSETTING">
+                <ScalarProperty Name="id_companySetting" ColumnName="id_companySetting" />
+                <ScalarProperty Name="system_name" ColumnName="system_name" />
+                <ScalarProperty Name="email_system" ColumnName="email_system" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="titre_system" ColumnName="titre_system" />
+                <ScalarProperty Name="adresse" ColumnName="adresse" />
+                <ScalarProperty Name="tel" ColumnName="tel" />
+                <ScalarProperty Name="Idfcbk" ColumnName="Idfcbk" />
+                <ScalarProperty Name="Idwhtsp" ColumnName="Idwhtsp" />
+                <ScalarProperty Name="IdStragram" ColumnName="IdStragram" />
+                <ScalarProperty Name="Idtwitter" ColumnName="Idtwitter" />
+                <ScalarProperty Name="Idyoutube" ColumnName="Idyoutube" />
+                <ScalarProperty Name="IdLinkedIn" ColumnName="IdLinkedIn" />
+                <ScalarProperty Name="titre_categorie" ColumnName="titre_categorie" />
+                <ScalarProperty Name="descript_categorie" ColumnName="descript_categorie" />
+                <ScalarProperty Name="titre_service" ColumnName="titre_service" />
+                <ScalarProperty Name="descript_service" ColumnName="descript_service" />
+                <ScalarProperty Name="faq" ColumnName="faq" />
+                <ScalarProperty Name="logo" ColumnName="logo" />
+                <ScalarProperty Name="sceau" ColumnName="sceau" />
+                <ScalarProperty Name="bp" ColumnName="bp" />
+                <ScalarProperty Name="RC" ColumnName="RC" />
+                <ScalarProperty Name="NIF" ColumnName="NIF" />
+                <ScalarProperty Name="fax" ColumnName="fax" />
+                <ScalarProperty Name="siteweb" ColumnName="siteweb" />
+                <ScalarProperty Name="therme_condition" ColumnName="therme_condition" />
+                <ScalarProperty Name="about" ColumnName="about" />
+                <ScalarProperty Name="Footer_text" ColumnName="Footer_text" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DroitAuxMenus">
+            <EntityTypeMapping TypeName="SitewebdbModel.DroitAuxMenu">
+              <MappingFragment StoreEntitySet="DroitAuxMenus">
+                <ScalarProperty Name="Rowid" ColumnName="Rowid" />
+                <ScalarProperty Name="id_role" ColumnName="id_role" />
+                <ScalarProperty Name="Code_Menu" ColumnName="Code_Menu" />
+                <ScalarProperty Name="Access" ColumnName="Access" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="message_site">
+            <EntityTypeMapping TypeName="SitewebdbModel.message_site">
+              <MappingFragment StoreEntitySet="message_site">
+                <ScalarProperty Name="message_site_id" ColumnName="message_site_id" />
+                <ScalarProperty Name="name_exp" ColumnName="name_exp" />
+                <ScalarProperty Name="tel_exp" ColumnName="tel_exp" />
+                <ScalarProperty Name="mail_exp" ColumnName="mail_exp" />
+                <ScalarProperty Name="message" ColumnName="message" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="vied" ColumnName="vied" />
+                <ScalarProperty Name="reply" ColumnName="reply" />
+                <ScalarProperty Name="other" ColumnName="other" />
+                <ScalarProperty Name="type_msg" ColumnName="type_msg" />
+                <ScalarProperty Name="dateenvoie_msg" ColumnName="dateenvoie_msg" />
+                <ScalarProperty Name="datevue_msg" ColumnName="datevue_msg" />
+                <ScalarProperty Name="status_msg" ColumnName="status_msg" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MISSIONSITEs">
+            <EntityTypeMapping TypeName="SitewebdbModel.MISSIONSITE">
+              <MappingFragment StoreEntitySet="MISSIONSITE">
+                <ScalarProperty Name="IDMISSIONSITE" ColumnName="IDMISSIONSITE" />
+                <ScalarProperty Name="NMSERV" ColumnName="NMSERV" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MNUs">
+            <EntityTypeMapping TypeName="SitewebdbModel.MNU">
+              <MappingFragment StoreEntitySet="MNU">
+                <ScalarProperty Name="Code_Menu" ColumnName="Code_Menu" />
+                <ScalarProperty Name="INTITULE_MENU" ColumnName="INTITULE_MENU" />
+                <ScalarProperty Name="Url_Menu" ColumnName="Url_Menu" />
+                <ScalarProperty Name="Image_Menu" ColumnName="Image_Menu" />
+                <ScalarProperty Name="Code_Parent" ColumnName="Code_Parent" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARAMETTRESITEs">
+            <EntityTypeMapping TypeName="SitewebdbModel.PARAMETTRESITE">
+              <MappingFragment StoreEntitySet="PARAMETTRESITE">
+                <ScalarProperty Name="id_siteSetting" ColumnName="id_siteSetting" />
+                <ScalarProperty Name="photo_home" ColumnName="photo_home" />
+                <ScalarProperty Name="photo_home1" ColumnName="photo_home1" />
+                <ScalarProperty Name="photo_home2" ColumnName="photo_home2" />
+                <ScalarProperty Name="photo_home3" ColumnName="photo_home3" />
+                <ScalarProperty Name="photo_home4" ColumnName="photo_home4" />
+                <ScalarProperty Name="photo_home5" ColumnName="photo_home5" />
+                <ScalarProperty Name="photo_home6" ColumnName="photo_home6" />
+                <ScalarProperty Name="photo_home7" ColumnName="photo_home7" />
+                <ScalarProperty Name="photo_home8" ColumnName="photo_home8" />
+                <ScalarProperty Name="mes_home" ColumnName="mes_home" />
+                <ScalarProperty Name="mes_home1" ColumnName="mes_home1" />
+                <ScalarProperty Name="mes_home2" ColumnName="mes_home2" />
+                <ScalarProperty Name="mes_titr" ColumnName="mes_titr" />
+                <ScalarProperty Name="mes_titr1" ColumnName="mes_titr1" />
+                <ScalarProperty Name="mes_titr2" ColumnName="mes_titr2" />
+                <ScalarProperty Name="mes_titre" ColumnName="mes_titre" />
+                <ScalarProperty Name="mes_titre1" ColumnName="mes_titre1" />
+                <ScalarProperty Name="mes_titre2" ColumnName="mes_titre2" />
+                <ScalarProperty Name="mes_titl" ColumnName="mes_titl" />
+                <ScalarProperty Name="mes_titl1" ColumnName="mes_titl1" />
+                <ScalarProperty Name="mes_titl2" ColumnName="mes_titl2" />
+                <ScalarProperty Name="photo_temoignage" ColumnName="photo_temoignage" />
+                <ScalarProperty Name="photo_programme" ColumnName="photo_programme" />
+                <ScalarProperty Name="photo_rapport" ColumnName="photo_rapport" />
+                <ScalarProperty Name="photo_contact" ColumnName="photo_contact" />
+                <ScalarProperty Name="photo_about" ColumnName="photo_about" />
+                <ScalarProperty Name="mes_about" ColumnName="mes_about" />
+                <ScalarProperty Name="photo_service" ColumnName="photo_service" />
+                <ScalarProperty Name="mes_service" ColumnName="mes_service" />
+                <ScalarProperty Name="photo_equipe" ColumnName="photo_equipe" />
+                <ScalarProperty Name="mes_equipe" ColumnName="mes_equipe" />
+                <ScalarProperty Name="photo_blog" ColumnName="photo_blog" />
+                <ScalarProperty Name="mes_blog" ColumnName="mes_blog" />
+                <ScalarProperty Name="photo_publicite" ColumnName="photo_publicite" />
+                <ScalarProperty Name="mot_publicite" ColumnName="mot_publicite" />
+                <ScalarProperty Name="about_contexte" ColumnName="about_contexte" />
+                <ScalarProperty Name="about_contexte_photo" ColumnName="about_contexte_photo" />
+                <ScalarProperty Name="about_intervention" ColumnName="about_intervention" />
+                <ScalarProperty Name="about_intervention_photo" ColumnName="about_intervention_photo" />
+                <ScalarProperty Name="about_cible" ColumnName="about_cible" />
+                <ScalarProperty Name="about_cible_photo" ColumnName="about_cible_photo" />
+                <ScalarProperty Name="about_vision" ColumnName="about_vision" />
+                <ScalarProperty Name="about_mission" ColumnName="about_mission" />
+                <ScalarProperty Name="about_vision_photo" ColumnName="about_vision_photo" />
+                <ScalarProperty Name="video_presentation" ColumnName="video_presentation" />
+                <ScalarProperty Name="chiffre_membre" ColumnName="chiffre_membre" />
+                <ScalarProperty Name="chiffre_persimpacte" ColumnName="chiffre_persimpacte" />
+                <ScalarProperty Name="chiffre_anneexperience" ColumnName="chiffre_anneexperience" />
+                <ScalarProperty Name="Titrerep" ColumnName="Titrerep" />
+                <ScalarProperty Name="question" ColumnName="question" />
+                <ScalarProperty Name="Photoquest" ColumnName="Photoquest" />
+                <ScalarProperty Name="rep" ColumnName="rep" />
+                <ScalarProperty Name="question1" ColumnName="question1" />
+                <ScalarProperty Name="Titrerep1" ColumnName="Titrerep1" />
+                <ScalarProperty Name="rep1" ColumnName="rep1" />
+                <ScalarProperty Name="Photoquest1" ColumnName="Photoquest1" />
+                <ScalarProperty Name="question2" ColumnName="question2" />
+                <ScalarProperty Name="Titrerep2" ColumnName="Titrerep2" />
+                <ScalarProperty Name="rep2" ColumnName="rep2" />
+                <ScalarProperty Name="Photoquest2" ColumnName="Photoquest2" />
+                <ScalarProperty Name="question3" ColumnName="question3" />
+                <ScalarProperty Name="Titrerep3" ColumnName="Titrerep3" />
+                <ScalarProperty Name="rep3" ColumnName="rep3" />
+                <ScalarProperty Name="Photoquest3" ColumnName="Photoquest3" />
+                <ScalarProperty Name="question4" ColumnName="question4" />
+                <ScalarProperty Name="Titrerep4" ColumnName="Titrerep4" />
+                <ScalarProperty Name="rep4" ColumnName="rep4" />
+                <ScalarProperty Name="Photoquest4" ColumnName="Photoquest4" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTENAIREs">
+            <EntityTypeMapping TypeName="SitewebdbModel.PARTENAIRE">
+              <MappingFragment StoreEntitySet="PARTENAIRE">
+                <ScalarProperty Name="IDPART" ColumnName="IDPART" />
+                <ScalarProperty Name="PARTEN_name" ColumnName="PARTEN_name" />
+                <ScalarProperty Name="email_system" ColumnName="email_system" />
+                <ScalarProperty Name="SITE_system" ColumnName="SITE_system" />
+                <ScalarProperty Name="tel" ColumnName="tel" />
+                <ScalarProperty Name="logo" ColumnName="logo" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PERSONNELs">
+            <EntityTypeMapping TypeName="SitewebdbModel.PERSONNEL">
+              <MappingFragment StoreEntitySet="PERSONNEL">
+                <ScalarProperty Name="IDPERS" ColumnName="IDPERS" />
+                <ScalarProperty Name="MATRIPERS" ColumnName="MATRIPERS" />
+                <ScalarProperty Name="DTENSC" ColumnName="DTENSC" />
+                <ScalarProperty Name="NMPERS" ColumnName="NMPERS" />
+                <ScalarProperty Name="NTLTE" ColumnName="NTLTE" />
+                <ScalarProperty Name="NIV_EUDE" ColumnName="NIV_EUDE" />
+                <ScalarProperty Name="CNI" ColumnName="CNI" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="adresse_complete" ColumnName="adresse_complete" />
+                <ScalarProperty Name="ADD_by" ColumnName="ADD_by" />
+                <ScalarProperty Name="DATEENREG" ColumnName="DATEENREG" />
+                <ScalarProperty Name="etat" ColumnName="etat" />
+                <ScalarProperty Name="id_role" ColumnName="id_role" />
+                <ScalarProperty Name="PHOTO" ColumnName="PHOTO" />
+                <ScalarProperty Name="DATEEMBAUCHE" ColumnName="DATEEMBAUCHE" />
+                <ScalarProperty Name="ACCES" ColumnName="ACCES" />
+                <ScalarProperty Name="Statusconnect" ColumnName="Statusconnect" />
+                <ScalarProperty Name="statuapp" ColumnName="statuapp" />
+                <ScalarProperty Name="QUOTE" ColumnName="QUOTE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="roles">
+            <EntityTypeMapping TypeName="SitewebdbModel.role">
+              <MappingFragment StoreEntitySet="role">
+                <ScalarProperty Name="id_role" ColumnName="id_role" />
+                <ScalarProperty Name="nom_role" ColumnName="nom_role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SERVICESITEs">
+            <EntityTypeMapping TypeName="SitewebdbModel.SERVICESITE">
+              <MappingFragment StoreEntitySet="SERVICESITE">
+                <ScalarProperty Name="IDSERVSITE" ColumnName="IDSERVSITE" />
+                <ScalarProperty Name="NMSERV" ColumnName="NMSERV" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="TYPESERVICE" ColumnName="TYPESERVICE" />
+                <ScalarProperty Name="PHOTO" ColumnName="PHOTO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TAGs">
+            <EntityTypeMapping TypeName="SitewebdbModel.TAG">
+              <MappingFragment StoreEntitySet="TAG">
+                <ScalarProperty Name="IDTAG" ColumnName="IDTAG" />
+                <ScalarProperty Name="NMTAG" ColumnName="NMTAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TAGBLOGs">
+            <EntityTypeMapping TypeName="SitewebdbModel.TAGBLOG">
+              <MappingFragment StoreEntitySet="TAGBLOG">
+                <ScalarProperty Name="IDTAGBL" ColumnName="IDTAGBL" />
+                <ScalarProperty Name="IDTAG" ColumnName="IDTAG" />
+                <ScalarProperty Name="IDEDU" ColumnName="IDEDU" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
